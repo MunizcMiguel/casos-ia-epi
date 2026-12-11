@@ -7,6 +7,9 @@ node_modules/
 /vista_previa/
 /_site/
 
+# Configuración local de Claude Code
+/.claude/
+
 # Encargos internos
 /ENCARGO_*.md
 

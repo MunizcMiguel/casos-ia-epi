@@ -628,7 +628,28 @@ figcaption{position:absolute;font-style:italic;font-size:calc(12*var(--pt));line
 .con-imagen .func-desc{font-size:calc(12*var(--pt))}
 .pie,.num{font-size:calc(9*var(--pt));color:var(--accent5);display:flex;align-items:center}
 .num{justify-content:flex-end}
+/* Modo diapositivas (lo activa el script): una diapositiva a la vez, ajustada a la ventana. Sin JavaScript se ven todas seguidas. */
+.controles{display:none}
+body.diapositivas{height:100vh;height:100dvh;overflow:hidden}
+.diapositivas .deck{height:100vh;height:100dvh;gap:0;padding:20px 20px 84px;justify-content:center}
+.diapositivas .slide{width:min(100%,calc((100vh - 104px) * 16 / 9));width:min(100%,calc((100dvh - 104px) * 16 / 9));flex:0 0 auto;animation:aparecer .25s ease}
+.diapositivas .slide:not(.activa){display:none}
+@keyframes aparecer{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.diapositivas .slide{animation:none}}
+.diapositivas .controles{display:flex;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:10;align-items:center;gap:6px;padding:6px;background:var(--dk1);border-radius:999px;box-shadow:0 8px 24px rgba(27,26,51,.28)}
+.controles button{display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--lt1);cursor:pointer;transition:background .15s}
+.controles button:hover:not(:disabled),.controles button:focus-visible{background:var(--accent1);outline:none}
+.controles button:disabled{opacity:.3;cursor:default}
+.controles [hidden]{display:none}
+.controles button svg{width:22px;height:22px}
+.controles .principal{background:var(--accent1)}
+.controles .principal:hover:not(:disabled){background:var(--folHlink)}
+.contador{min-width:64px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums;color:var(--accent4)}
+.controles .separador{width:1px;height:24px;background:rgba(255,255,255,.18);margin:0 2px}
 @media screen and (max-width:760px){
+  body.diapositivas{height:auto;overflow:visible}
+  .diapositivas .deck{height:auto;min-height:100dvh;padding:12px 10px 88px;justify-content:flex-start}
+  .diapositivas .slide{width:100%}
   .slide{aspect-ratio:auto;padding:22px 18px;display:flex;flex-direction:column;gap:14px;--pt:1.35px}
   .slide .a,.slide .etiqueta,.slide .vinetas,.slide .marco,.slide figcaption,.slide .func-nombre,.slide .func-desc,.slide .func-img{position:static;inset:auto!important;width:auto!important;height:auto!important}
   .portada{padding-bottom:28px}
@@ -647,10 +668,11 @@ figcaption{position:absolute;font-style:italic;font-size:calc(12*var(--pt));line
   .pie,.num{display:none}
 }
 @media print{
-  body{background:var(--lt1)}
-  .deck{display:block;padding:0}
-  .slide{width:13.333in;height:7.5in;border-radius:0;box-shadow:none;break-after:page;break-inside:avoid}
+  body,body.diapositivas{background:var(--lt1);height:auto;overflow:visible}
+  .deck,.diapositivas .deck{display:block;height:auto;padding:0}
+  .slide,.diapositivas .slide{display:block!important;width:13.333in;height:7.5in;border-radius:0;box-shadow:none;break-after:page;break-inside:avoid;animation:none}
   .slide:last-child{break-after:auto}
+  .controles,.diapositivas .controles{display:none}
   @page{size:13.333in 7.5in;margin:0}
 }
 </style>
@@ -659,17 +681,73 @@ figcaption{position:absolute;font-style:italic;font-size:calc(12*var(--pt));line
 <main class="deck">
 ${secciones.join('\n')}
 </main>
+<nav class="controles" aria-label="Navegación entre diapositivas">
+  <button type="button" id="anterior" title="Anterior (←)" aria-label="Diapositiva anterior">${icono('chevron-left')}</button>
+  <span class="contador" id="contador" aria-live="polite"></span>
+  <button type="button" id="siguiente" class="principal" title="Siguiente (→ o espacio)" aria-label="Diapositiva siguiente">${icono('chevron-right')}</button>
+  <span class="separador" aria-hidden="true"></span>
+  <button type="button" id="ir-indice" title="Índice (I)" aria-label="Ir al índice">${icono('layout-grid')}</button>
+  <button type="button" id="pantalla-completa" title="Pantalla completa (F)" aria-label="Pantalla completa">${icono('maximize')}</button>
+</nav>
 <script>
-// Flechas, AvPág y RePág saltan de diapositiva en diapositiva.
-document.addEventListener('keydown', (e) => {
-  const sig = ['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key), ant = ['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key);
-  if (!sig && !ant) return;
-  const s = [...document.querySelectorAll('.slide')], y = window.scrollY + 30;
-  const i = s.findIndex((el) => el.offsetTop > y);
-  const actual = i === -1 ? s.length - 1 : i - 1;
-  const destino = s[Math.max(0, Math.min(s.length - 1, actual + (sig ? 1 : -1)))];
-  if (destino) { e.preventDefault(); destino.scrollIntoView({ block: 'center' }); }
-});
+// Modo diapositivas: una a la vez, con botones, teclado (← → espacio Inicio Fin I F) y deslizamiento en pantallas táctiles.
+// Cada diapositiva tiene su dirección (#caso-05), así que los enlaces del índice y de la portada llevan a ella.
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  if (!slides.length) return;
+  document.body.classList.add('diapositivas');
+  const $ = (id) => document.getElementById(id);
+  const indice = slides.findIndex((s) => s.classList.contains('indice'));
+  if (indice === -1) $('ir-indice').hidden = true;
+  if (!document.fullscreenEnabled) $('pantalla-completa').hidden = true;
+  let actual = -1;
+  // Al volver a una diapositiva, su GIF empieza desde el primer fotograma.
+  const reiniciarGif = (s) => s.querySelectorAll('.marco img').forEach((img) => {
+    const src = img.getAttribute('src');
+    if (/^data:image\\/gif|\\.gif$/i.test(src)) { img.removeAttribute('src'); img.setAttribute('src', src); }
+  });
+  function mostrar(i, guardar = true) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    if (i === actual) return;
+    if (actual >= 0) slides[actual].classList.remove('activa');
+    actual = i;
+    const s = slides[i];
+    s.classList.add('activa');
+    reiniciarGif(s);
+    $('contador').textContent = (i + 1) + ' / ' + slides.length;
+    $('anterior').disabled = i === 0;
+    $('siguiente').disabled = i === slides.length - 1;
+    if (guardar) history.replaceState(null, '', '#' + s.id);
+    window.scrollTo(0, 0);
+  }
+  const desdeDireccion = () => {
+    const i = slides.findIndex((s) => '#' + s.id === decodeURIComponent(location.hash));
+    mostrar(i === -1 ? 0 : i, false);
+  };
+  const pantallaCompleta = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+  $('anterior').addEventListener('click', () => mostrar(actual - 1));
+  $('siguiente').addEventListener('click', () => mostrar(actual + 1));
+  $('ir-indice').addEventListener('click', () => mostrar(indice));
+  $('pantalla-completa').addEventListener('click', pantallaCompleta);
+  window.addEventListener('hashchange', desdeDireccion);
+  document.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if ((e.key === ' ' || e.key === 'Enter') && e.target.closest('a, button')) return;
+    const ir = { ArrowRight: actual + 1, ArrowDown: actual + 1, PageDown: actual + 1, ' ': actual + 1, ArrowLeft: actual - 1, ArrowUp: actual - 1, PageUp: actual - 1, Home: 0, End: slides.length - 1 }[e.key];
+    if (ir !== undefined) { e.preventDefault(); mostrar(ir); }
+    else if ((e.key === 'i' || e.key === 'I') && indice !== -1) mostrar(indice);
+    else if ((e.key === 'f' || e.key === 'F') && document.fullscreenEnabled) pantallaCompleta();
+  });
+  let x0 = null, y0 = 0;
+  document.addEventListener('touchstart', (e) => { if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) mostrar(actual + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  desdeDireccion();
+})();
 </script>
 </body>
 </html>
