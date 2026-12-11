@@ -1,0 +1,27 @@
+{
+  "titulo": "GanaderIA",
+  "subtitulo": "Del robot de ordeño a la web del Principado en un solo clic",
+  "autores": ["Miguel Muñiz Calvente"],
+  "categoria": "Plataforma",
+  "herramientas_ia": ["Claude Code", "Antigravity"],
+  "fecha": "2026-11",
+  "enlace": "",
+  "problema": [
+    "El ganadero registra lo mismo dos veces: en el robot de ordeño y en RemoWeb.",
+    "Plazos legales de 7 y 20 días, con riesgo de sanción y de penalización PAC."
+  ],
+  "contexto": [
+    "Trazabilidad oficial vía SITRAN, con Cl@ve o certificado y sin API para terceros.",
+    "En la cuadra hay manos ocupadas y poca cobertura: el papeleo se deja para la noche."
+  ],
+  "resultado": [
+    "Web móvil con semáforo de plazos y cuadre automático robot ↔ Principado.",
+    "Extensión que rellena los 7 campos de RemoWeb en un clic: el ganadero solo firma.",
+    "Dictado por voz en la cuadra y OCR local de recetas PRESVET y documentos DIB."
+  ],
+  "medio": {
+    "archivo": "media/demo_panel_y_remoweb.gif",
+    "portada": "media/panel_semaforo.png",
+    "pie": "Panel general con el semáforo de plazos y, al final, la extensión rellenando el formulario de RemoWeb"
+  }
+}

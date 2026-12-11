@@ -1,0 +1,27 @@
+{
+  "titulo": "Solicitud DOCENTIA",
+  "subtitulo": "Con el CV ya volcado en la base del CVN, la IA cumplimenta los anexos de DOCENTIA",
+  "autores": ["Miguel Muñiz Calvente"],
+  "categoria": "Documentación",
+  "herramientas_ia": ["Antigravity"],
+  "fecha": "2026-11",
+  "enlace": "",
+  "problema": [
+    "DOCENTIA pide un CV docente de cinco cursos, indicador por indicador.",
+    "Y una autoevaluación con plan de mejora: horas de recopilar méritos y redactar."
+  ],
+  "contexto": [
+    "Convocatoria DOCENTIA-UO 2026/27: evaluación docente de los cursos 2021/22 a 2025/26.",
+    "Los méritos ya estaban en la base local creada en el caso «CVN automático»."
+  ],
+  "resultado": [
+    "El agente descargó bases y modelos oficiales y comprobó los requisitos con el CV.",
+    "Anexo 4a (CV docente) cumplimentado indicador a indicador a partir de la base.",
+    "Anexo 4b redactado por dimensiones: todo listo para revisar en unos 20 minutos."
+  ],
+  "medio": {
+    "archivo": "media/cv_a_anexos_docentia.gif",
+    "portada": "media/anexo_4a_cumplimentado.png",
+    "pie": "De los méritos docentes de la base del CVN a los anexos 4a y 4b de DOCENTIA ya cumplimentados (DNI oculto)"
+  }
+}

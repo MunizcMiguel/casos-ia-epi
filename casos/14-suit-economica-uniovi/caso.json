@@ -1,0 +1,41 @@
+{
+  "titulo": "Gestión económica Uniovi",
+  "subtitulo": "Bloque de investigación de Suit Uniovi: saldos UXXI, compras 63340 y Carpeta",
+  "autores": ["Miguel Muñiz Calvente"],
+  "categoria": "Suit Uniovi",
+  "herramientas_ia": ["Antigravity", "Claude Code"],
+  "fecha": "2026-10",
+  "enlace": "",
+  "problema": [
+    "Saldos y gastos en UXXI, expedientes y PDF en Carpeta Universitaria, sin cruzar.",
+    "Cada compra obliga a copiar el presupuesto a la Sede y a seguir el reglamento."
+  ],
+  "contexto": [
+    "Proyectos de investigación que el IP consulta en el Portal Investigador (UXXI).",
+    "Compras por la convocatoria 63340 de eUniovi, por tramos de contrato menor."
+  ],
+  "resultado": [
+    "Panel de proyectos con saldos y un libro único que fusiona UXXI y Carpeta.",
+    "Gemini extrae proveedor, CIF e importes del PDF y un robot rellena la solicitud.",
+    "Carpeta Universitaria sincronizada, con detección de cambios y búsqueda en PDF."
+  ],
+  "medio": {
+    "archivo": "media/recorrido_economica_uniovi.gif",
+    "portada": "media/portada_proyectos.png",
+    "pie": "Proyectos y saldos, libro único UXXI + Carpeta, compra 63340 con IA y Carpeta Universitaria (datos ficticios)"
+  },
+  "funcionalidades": [
+    { "nombre": "Sincronización con UXXI", "descripcion": "Descarga del Portal Investigador proyectos, saldos, gastos, ingresos y traspasos", "icono": "refresh-cw" },
+    { "nombre": "Panel de proyectos y saldos", "descripcion": "Presupuesto, gasto y saldo; vista como IP o colaborador, filtro y búsqueda", "icono": "layout-dashboard", "imagen": "media/func_panel.png" },
+    { "nombre": "Ficha del proyecto", "descripcion": "Estado, financiador, fechas y presupuesto, con accesos a compras y a la carpeta", "icono": "folder-open", "imagen": "media/func_ficha.png" },
+    { "nombre": "Libro único UXXI + Carpeta", "descripcion": "Una tabla con cada gasto de UXXI junto a su expediente de Carpeta Universitaria", "icono": "git-merge", "imagen": "media/func_libro.png" },
+    { "nombre": "Carpetas locales por gasto", "descripcion": "Crea una carpeta por gasto en el PC y copia en ella los PDF del expediente", "icono": "folder-sync" },
+    { "nombre": "Lectura de presupuestos con IA", "descripcion": "Gemini lee el PDF y rellena proveedor, CIF, correo, objeto, importes y tramo", "icono": "sparkles", "imagen": "media/func_compras_ia.png" },
+    { "nombre": "Guía del reglamento", "descripcion": "Pasos obligatorios según el importe del contrato menor, FACe e inventariable", "icono": "list-checks", "imagen": "media/func_reglamento.png" },
+    { "nombre": "Tramitación en eUniovi", "descripcion": "Robot que rellena la solicitud 63340 con progreso en vivo y para antes de firmar", "icono": "send", "imagen": "media/func_tramitar.png" },
+    { "nombre": "Proveedores y solicitante", "descripcion": "Recuerda proveedores por CIF o correo y guarda en local los datos del solicitante", "icono": "contact" },
+    { "nombre": "Sincronización de la Carpeta", "descripcion": "Consulta incremental o profunda: detecta documentos nuevos, cambiados o retirados", "icono": "folder-search", "imagen": "media/func_carpeta.png" },
+    { "nombre": "Búsqueda en los PDF", "descripcion": "Índice de texto completo de los documentos descargados, usado por el buscador", "icono": "search" },
+    { "nombre": "Detalle de expediente", "descripcion": "Importes, estado y documentos oficiales, con acceso a su carpeta en el PC", "icono": "file-check", "imagen": "media/func_expediente.png" }
+  ]
+}

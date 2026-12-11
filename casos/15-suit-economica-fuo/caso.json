@@ -1,0 +1,41 @@
+{
+  "titulo": "Gestión económica FUO",
+  "subtitulo": "Bloque de transferencia de Suit Uniovi: contratos FUO, gastos y prácticas",
+  "autores": ["Miguel Muñiz Calvente"],
+  "categoria": "Suit Uniovi",
+  "herramientas_ia": ["Antigravity", "Claude Code"],
+  "fecha": "2026-10",
+  "enlace": "",
+  "problema": [
+    "Los saldos de los contratos FUO están en UXXI y sus facturas, en carpetas del PC.",
+    "Contratos con empresa y becas de prácticas se preparaban a mano desde modelos."
+  ],
+  "contexto": [
+    "Contratos con empresas (art. 60 LOSU) gestionados a través de la FUO.",
+    "Becas de prácticas FUO adjudicadas por baremo de nota, créditos y méritos."
+  ],
+  "resultado": [
+    "Panel de contratos con saldos de UXXI y cada gasto enlazado a su factura o minuta.",
+    "Contrato con empresa en Word, generado desde un formulario en dos modalidades.",
+    "Baremo de prácticas con propuesta de adjudicación y correos listos para enviar."
+  ],
+  "medio": {
+    "archivo": "media/recorrido_economica_fuo.gif",
+    "portada": "media/portada_contratos.png",
+    "pie": "Contratos FUO y saldos, operaciones rápidas, nuevo contrato y baremo de prácticas (datos ficticios)"
+  },
+  "funcionalidades": [
+    { "nombre": "Sincronización con UXXI", "descripcion": "Descarga del Portal Investigador los proyectos FUO con saldos y movimientos", "icono": "refresh-cw" },
+    { "nombre": "Panel de contratos y saldos", "descripcion": "Ingresos, gastos y saldo por proyecto; vista como IP o no, filtro por empresa", "icono": "wallet", "imagen": "media/func_panel.png" },
+    { "nombre": "Archivado de proyectos", "descripcion": "Retira del listado los proyectos cerrados y permite recuperarlos", "icono": "archive", "imagen": "media/func_archivar.png" },
+    { "nombre": "Movimientos del contrato", "descripcion": "Ingresos, gastos (factura, proveedor, CIF) y traspasos en tablas ordenables", "icono": "receipt", "imagen": "media/func_movimientos.png" },
+    { "nombre": "Facturas y minutas locales", "descripcion": "Lee PDF, Excel y correos de la carpeta GASTOS y enlaza cada gasto de UXXI", "icono": "folder-sync", "imagen": "media/func_gastos_locales.png" },
+    { "nombre": "Imputar nuevo gasto", "descripcion": "Registra un gasto y crea su carpeta local para guardar los justificantes", "icono": "folder-plus" },
+    { "nombre": "Operaciones rápidas", "descripcion": "Cinco accesos por proyecto: contratación, prácticas, minuta, factura y cobro", "icono": "zap", "imagen": "media/func_operaciones.png" },
+    { "nombre": "Formularios guiados", "descripcion": "Cada operación abre un formulario precargado y queda registrada como trámite", "icono": "file-pen", "imagen": "media/func_minuta.png" },
+    { "nombre": "Nuevo contrato con empresa", "descripcion": "Asistencia técnica abierta (1 a 4 años) o contrato puntual de investigación", "icono": "handshake", "imagen": "media/func_nuevo.png" },
+    { "nombre": "Contrato oficial en Word", "descripcion": "Genera el .docx con cláusulas, precio, forma de pago y anexo técnico", "icono": "file-signature", "imagen": "media/func_docx.png" },
+    { "nombre": "Baremación de prácticas", "descripcion": "Puntúa a los aspirantes por nota, créditos y méritos y propone la adjudicación", "icono": "graduation-cap", "imagen": "media/func_baremo.png" },
+    { "nombre": "Correos de adjudicación", "descripcion": "Plantillas para el seleccionado (DNI, IBAN, Modelo 145) y el envío a la FUO", "icono": "mail", "imagen": "media/func_correos.png" }
+  ]
+}

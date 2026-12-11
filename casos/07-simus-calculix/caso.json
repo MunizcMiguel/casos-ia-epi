@@ -1,0 +1,27 @@
+{
+  "titulo": "Simus CalculiX",
+  "subtitulo": "Migración de un modelo FEM de Abaqus a CalculiX y Code_Aster, comparada nodo a nodo",
+  "autores": ["Miguel Muñiz Calvente"],
+  "categoria": "Simulación",
+  "herramientas_ia": ["Antigravity", "Claude Code"],
+  "fecha": "2026-11",
+  "enlace": "",
+  "problema": [
+    "Simular la unión atornillada dependía de la licencia comercial de Abaqus.",
+    "Contacto con fricción, precarga y deslizamiento: el resultado debía ser el mismo."
+  ],
+  "contexto": [
+    "Modelo TCD (fatiga/fretting): unión a solape con perno M8 y 79.448 elementos.",
+    "Dos agentes de IA: uno migra y lanza los cálculos, otro revisa y compara con Abaqus."
+  ],
+  "resultado": [
+    "Scripts que traducen el .inp de Abaqus a CalculiX y Code_Aster y lanzan los cálculos.",
+    "Paso 1 validado: von Mises medio a +1,0 % (CalculiX) y −0,6 % (Code_Aster) de Abaqus.",
+    "Paso 2 (deslizamiento): von Mises medio +16 %; se revisa la trayectoria de carga."
+  ],
+  "medio": {
+    "archivo": "media/modelo_y_comparativa.gif",
+    "portada": "media/validacion_tres_solvers.png",
+    "pie": "Modelo migrado, tensiones del paso 1 en CalculiX y comparación nodo a nodo con Abaqus y Code_Aster"
+  }
+}

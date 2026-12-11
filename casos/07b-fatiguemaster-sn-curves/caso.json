@@ -1,0 +1,27 @@
+{
+  "titulo": "FatigueMaster: curvas S-N",
+  "subtitulo": "Agentes de IA reúnen 66 fuentes de datos de fatiga en una base única y trazable",
+  "autores": ["Miguel Muñiz Calvente"],
+  "categoria": "Investigación",
+  "herramientas_ia": ["Claude Code", "Antigravity"],
+  "fecha": "2026-11",
+  "enlace": "",
+  "problema": [
+    "Datos de fatiga dispersos en libros escaneados, manuales, webs y repositorios.",
+    "Unidades, designaciones y formatos distintos impiden comparar modelos a gran escala."
+  ],
+  "contexto": [
+    "Antigravity mina webs y repositorios; Claude Code transcribe 1.310 páginas de libros.",
+    "AGENTS.md obliga a no descartar ningún dato y a citar la fuente de cada registro."
+  ],
+  "resultado": [
+    "Base: 11.738 series (S-N, ε-N, da/dN) y 1,58 M de puntos; cada fila cita su fuente.",
+    "Boller & Seeger: 409 fichas; en la auditoría aleatoria difieren 2 de 2.792 campos.",
+    "Benchmark de modelos (616 conjuntos S-N, 466 ε-N) y borrador de artículo para IJF."
+  ],
+  "medio": {
+    "archivo": "media/de_la_literatura_a_la_base.gif",
+    "portada": "media/curvas_sn_in718.png",
+    "pie": "De las fuentes dispersas a la base trazable, curvas S-N de Inconel 718 de 3 fuentes y huecos de ensayo"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "titulo": "Convalidaciones Erasmus Web",
+  "subtitulo": "Portal público para consultar y planificar las convalidaciones Erasmus+ de la EPI",
+  "autores": ["Miguel Muñiz Calvente"],
+  "categoria": "Web",
+  "herramientas_ia": ["Antigravity", "Claude Code"],
+  "fecha": "2026-11",
+  "enlace": "https://munizcmiguel.github.io/convalidaciones-erasmus/",
+  "problema": [
+    "Cada Learning Agreement obliga a cotejar a mano guías docentes de otra universidad.",
+    "El alumno debe cuadrar 30 ECTS por semestre con asignaturas de otro plan de estudios."
+  ],
+  "contexto": [
+    "EPI Gijón: grados en Ingeniería Mecánica (GIMECA) y Organización Industrial (GIOI).",
+    "Destinos con convenio: Parma, Oporto (FEUP), Timișoara (UPT) e Ingolstadt (THI)."
+  ],
+  "resultado": [
+    "Matriz de 44 asignaturas de GIMECA y 35 de GIOI, con los temarios comparados.",
+    "Simulador de Learning Agreement con balance de ECTS y tablas descargables en Excel.",
+    "Explorador de 8.475 asignaturas de 168 universidades, emparejadas con Gemini."
+  ],
+  "medio": {
+    "archivo": "media/recorrido_portal_y_explorador.gif",
+    "portada": "media/matriz_convalidaciones.png",
+    "pie": "Matriz de equivalencias, temarios comparados, simulador de LA y explorador europeo de guías docentes"
+  }
+}

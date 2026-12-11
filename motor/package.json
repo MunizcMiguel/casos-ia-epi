@@ -1,0 +1,1 @@
+{"name":"casos-ia-epi","version":"1.0.0","private":true,"description":"Genera la presentacion PPTX y su gemela HTML a partir de casos/*/caso.json","scripts":{"generar":"node generar.js"},"dependencies":{"lucide-static":"^1.90.0","pptxgenjs":"^4.0.1","sharp":"^0.35.6"}}

@@ -1,0 +1,27 @@
+{
+  "titulo": "Cintas IMASA (cintIA)",
+  "subtitulo": "Cálculo, diseño óptimo y gemelo 3D de cintas transportadoras de granel",
+  "autores": ["Miguel Muñiz Calvente"],
+  "categoria": "Herramienta",
+  "herramientas_ia": ["Antigravity", "Claude Code"],
+  "fecha": "2026-11",
+  "enlace": "",
+  "problema": [
+    "Dimensionar una cinta exige aplicar DIN 22101, ISO 5048 y CEMA, o software de pago.",
+    "Elegir banda, rodillos, tambores y motor entre catálogos y costes es lento."
+  ],
+  "contexto": [
+    "Referencia: Sidewinder (AC-Tek), software comercial; se usó solo su versión demo.",
+    "Sin ingeniería inversa: sus ejemplos se exportaron a PDF y Excel para contrastar."
+  ],
+  "resultado": [
+    "Motor Python contrastado con 28 informes y 26 Excel de Sidewinder: 89 tests en verde.",
+    "Optimizador multicriterio (Pareto, TOPSIS) con un catálogo SQLite de 2.322 registros.",
+    "Gemelo 3D web con cotas en vivo y exportación STEP a SolidWorks, Inventor o Tekla."
+  ],
+  "medio": {
+    "archivo": "media/gemelo_3d.gif",
+    "portada": "media/gemelo_3d.png",
+    "pie": "Gemelo 3D con entradas (verde) y resultados (rojo), zona de descarga y frente de Pareto del optimizador"
+  }
+}

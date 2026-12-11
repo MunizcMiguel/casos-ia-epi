@@ -1,0 +1,27 @@
+{
+  "titulo": "CVN automático",
+  "subtitulo": "Gestión local del currículum con la norma CVN de FECYT, alimentada con IA",
+  "autores": ["Miguel Muñiz Calvente"],
+  "categoria": "Herramienta",
+  "herramientas_ia": ["Claude Code"],
+  "fecha": "2026-10",
+  "enlace": "",
+  "problema": [
+    "Mantener el CVN de FECYT a mano: cientos de méritos, rellenados campo a campo.",
+    "Los datos están repartidos entre Scopus, WoS, SIES, el Portal Uniovi y PDF sueltos."
+  ],
+  "contexto": [
+    "Uso personal del autor: norma CVN 1.4.3, con 73 apartados y 1.356 campos.",
+    "El editor de FECYT no acepta CVN-XML externos ni tiene API para escribir méritos."
+  ],
+  "resultado": [
+    "Gemini lee PDF, correos o texto y propone apartado y campos; el autor los valida.",
+    "Base de 351 méritos: importa Scopus, WoS, SIES y Portal Uniovi y fusiona duplicados.",
+    "Justificantes en una bóveda de Obsidian y volcado de lo validado al editor de FECYT."
+  ],
+  "medio": {
+    "archivo": "media/recorrido_cvn_local.gif",
+    "portada": "media/editor_propuestas_ia.png",
+    "pie": "Bandeja de entrada, pendientes, campos propuestos por la IA (en naranja), Mi CVN y comparación con FECYT"
+  }
+}

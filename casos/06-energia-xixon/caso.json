@@ -1,0 +1,27 @@
+{
+  "titulo": "EnergIA Xixón",
+  "subtitulo": "Asistente de IA local que orienta sobre ayudas y trámites de energía en Gijón",
+  "autores": ["Miguel Muñiz Calvente"],
+  "categoria": "Asistente IA",
+  "herramientas_ia": ["Claude Code"],
+  "fecha": "2026-11",
+  "enlace": "",
+  "problema": [
+    "Bono social, IBI, autoconsumo, CAE…: ayudas dispersas entre Gijón, Asturias y Estado.",
+    "Cuantías y plazos cambian a menudo, y un chatbot genérico contesta de memoria."
+  ],
+  "contexto": [
+    "Para la Oficina de la Energía de Gijón: modo técnico (personal) y modo ciudadanía.",
+    "Soberanía de datos: consultas y documentos solo en local o en servidores de la UE."
+  ],
+  "resultado": [
+    "61 fichas en 9 bloques temáticos, elaboradas a partir de 139 documentos públicos.",
+    "Chat con LLM local (gemma4, Ollama) que cita sus fuentes y avisa de ayudas cerradas.",
+    "Bandeja de entrada para documentos nuevos: los sensibles solo se procesan en local."
+  ],
+  "medio": {
+    "archivo": "media/consulta_placas_solares.gif",
+    "portada": "media/chat_y_opciones.png",
+    "pie": "Consulta sobre placas solares en modo ciudadanía: respuesta con avisos de vigencia y catálogo de 133 fuentes"
+  }
+}

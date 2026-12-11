@@ -1,0 +1,16 @@
+# Dependencias
+node_modules/
+
+# Salidas generadas (la web las genera GitHub Actions)
+/Casos_IA_EPI.pptx
+/Casos_IA_EPI.html
+/vista_previa/
+/_site/
+
+# Encargos internos
+/ENCARGO_*.md
+
+# Sistema
+Thumbs.db
+.DS_Store
+desktop.ini

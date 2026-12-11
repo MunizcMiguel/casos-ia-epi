@@ -1,0 +1,27 @@
+{
+  "titulo": "Web AECAME",
+  "subtitulo": "Web y catálogo colaborativo de equipos de ensayo mecánico, con acceso para socios",
+  "autores": ["Miguel Muñiz Calvente"],
+  "categoria": "Web",
+  "herramientas_ia": ["Claude Code"],
+  "fecha": "2026-12",
+  "enlace": "https://munizcmiguel.github.io/aecame-web/",
+  "problema": [
+    "Crear desde cero la web de una asociación que aún no tenía ninguna.",
+    "Los socios debían poder subir y mostrar las máquinas de ensayo de sus laboratorios."
+  ],
+  "contexto": [
+    "Asociación en puesta en marcha, sin servidor ni dominio: hoy funciona en modo demo.",
+    "Socios de toda España; bilingüe ES/EN; contacto por formulario, sin publicar emails."
+  ],
+  "resultado": [
+    "Catálogo tipo tienda online con filtros por ensayo, capacidad y región, y mapa.",
+    "Login de socios aprobados por la junta, panel propio y 29 pruebas de permisos.",
+    "Repositorios de ensayos: plantillas Excel/CSV, búsqueda por material y descarga."
+  ],
+  "medio": {
+    "archivo": "media/recorrido_web.gif",
+    "portada": "media/portada_catalogo.png",
+    "pie": "Catálogo de equipos, vista en mapa, ficha de máquina y repositorios de datos (modo demo, datos de ejemplo)"
+  }
+}

@@ -1,0 +1,55 @@
+# Genera el catálogo (PPTX + HTML) desde casos/*/caso.json y lo publica en GitHub Pages.
+name: Publicar catálogo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: motor/package-lock.json
+      - name: Instalar el generador
+        run: npm ci
+        working-directory: motor
+      - name: Validar y generar
+        run: |
+          node generar.js --validar
+          node generar.js
+        working-directory: motor
+      - name: Preparar la web
+        run: |
+          mkdir -p _site
+          cp Casos_IA_EPI.html _site/index.html
+          cp Casos_IA_EPI.pptx _site/Casos_IA_EPI.pptx
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  publicar:
+    needs: generar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,41 @@
+{
+  "titulo": "Calendario y locomoción",
+  "subtitulo": "Bloque docente de Suit Uniovi: horario oficial del SIES y kilometraje intercampus",
+  "autores": ["Miguel Muñiz Calvente"],
+  "categoria": "Suit Uniovi",
+  "herramientas_ia": ["Antigravity", "Claude Code"],
+  "fecha": "2026-10",
+  "enlace": "",
+  "problema": [
+    "Horario oficial en el SIES y kilometraje en la Sede: dos sistemas sin conexión.",
+    "Cada mes había que reconstruir los viajes entre campus y teclearlos en el Proc. 552."
+  ],
+  "contexto": [
+    "Docencia repartida entre Gijón, Oviedo y Mieres, con kilometraje a 0,26 €/km.",
+    "Trámite en la Sede Electrónica con acceso institucional y firma con certificado."
+  ],
+  "resultado": [
+    "Horario del SIES sincronizado: asignaturas, aulas, horas y calendario interactivo.",
+    "Liquidación mensual calculada desde el horario, editable y con Anexo VII en PDF.",
+    "Robot que rellena el Proc. 552 fila a fila y se detiene para que el profesor firme."
+  ],
+  "medio": {
+    "archivo": "media/recorrido_calendario_locomocion.gif",
+    "portada": "media/portada_calendario.png",
+    "pie": "Horario del SIES, calendario semanal y liquidación de octubre; vehículo de ejemplo y totales difuminados"
+  },
+  "funcionalidades": [
+    { "nombre": "Sincronización con el SIES", "descripcion": "Descarga el calendario oficial (.ics) con la sesión institucional y lo guarda en local", "icono": "refresh-cw", "imagen": "media/func_sies.png" },
+    { "nombre": "Carga de un .ics local", "descripcion": "Alternativa sin conexión: subir un calendario UOcalendar exportado a mano", "icono": "upload" },
+    { "nombre": "Catálogo de asignaturas", "descripcion": "Asignaturas, grupos, aulas, clases y horas; las tutorías quedan fuera del cómputo", "icono": "book-open", "imagen": "media/func_catalogo.png" },
+    { "nombre": "Calendario semanal", "descripcion": "Clases de 8:00 a 21:30 con un color por asignatura y las tutorías en gris", "icono": "calendar-days", "imagen": "media/func_semana.png" },
+    { "nombre": "Vistas mes, día y agenda", "descripcion": "Navegación por fechas; al pulsar una sesión se ven su aula y su grupo", "icono": "calendar-range", "imagen": "media/func_mes.png" },
+    { "nombre": "Informe y nota del horario", "descripcion": "Al sincronizar genera un resumen en PDF y una nota en Obsidian", "icono": "file-text" },
+    { "nombre": "Campus por asignatura", "descripcion": "Se elige el campus de cada asignatura, se recuerda y se marca si genera viaje", "icono": "map-pin", "imagen": "media/func_campus.png" },
+    { "nombre": "Cálculo de trayectos", "descripcion": "Días con clase fuera del campus base; varias clases el mismo día, un solo viaje", "icono": "route", "imagen": "media/func_jornadas.png" },
+    { "nombre": "Edición de jornadas", "descripcion": "Cada jornada se puede corregir o borrar y las ediciones se conservan", "icono": "pencil", "imagen": "media/func_editar.png" },
+    { "nombre": "Anexo VII en PDF", "descripcion": "Liquidación del mes con trayectos, kilómetros, tarifa y datos del vehículo", "icono": "file-down" },
+    { "nombre": "Tramitación del Proc. 552", "descripcion": "Robot que rellena la Sede en 6 pasos, espera la firma y guarda el resguardo", "icono": "landmark", "imagen": "media/func_proc552.png" },
+    { "nombre": "Archivo en Obsidian", "descripcion": "Guarda la liquidación como nota y la anota en el historial de trámites", "icono": "archive" }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "titulo": "Web DyMaSt",
+  "subtitulo": "Web del grupo para captar empresas y talento, con publicaciones leídas de Scopus",
+  "autores": ["Miguel Muñiz Calvente"],
+  "categoria": "Web",
+  "herramientas_ia": ["Claude Code"],
+  "fecha": "2026-10",
+  "enlace": "https://munizcmiguel.github.io/dymast/",
+  "problema": [
+    "Datos del grupo dispersos en presentaciones, documentos internos y el portal Uniovi.",
+    "Captar empresas y talento mostrando investigación, transferencia y servicios."
+  ],
+  "contexto": [
+    "Grupo de la EPI de Gijón con 11 investigadores y ensayos de fatiga hasta 1000 kN.",
+    "Sin datos inventados: un segundo agente revisó la web y todo se cotejó con fuentes."
+  ],
+  "resultado": [
+    "10 páginas estáticas: servicios, equipamiento, casos, investigación, equipo y únete.",
+    "Ficha por miembro con trayectoria y publicaciones, tomadas de una base de Scopus.",
+    "264 publicaciones y 5.155 citas; un script las actualiza desde la API de Scopus."
+  ],
+  "medio": {
+    "archivo": "media/recorrido_web.gif",
+    "portada": "media/portada_inicio.png",
+    "pie": "Portada con cifras clave, equipamiento, equipo y ficha de un miembro con sus publicaciones de Scopus"
+  }
+}
