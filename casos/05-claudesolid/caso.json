@@ -1,0 +1,35 @@
+{
+  "titulo": "ClaudeSolid",
+  "subtitulo": "Migración automática de planos PDF de Inventor a modelos de SolidWorks",
+  "autores": ["Miguel Muñiz Calvente"],
+  "categoria": "Automatización",
+  "herramientas_ia": ["Claude Code", "Claude Opus", "Claude Sonnet"],
+  "fecha": "2026-12",
+  "enlace": "",
+  "problema": [
+    "Pasar a SolidWorks 2019 una máquina definida solo por 196 planos PDF de Inventor.",
+    "Sin DWG ni modelos 3D: cotas, listas y contornos había que sacarlos de los PDF."
+  ],
+  "contexto": [
+    "Planos confidenciales de un cliente industrial: todo se hizo en local.",
+    "Claude Code escribía y ejecutaba Python que maneja SolidWorks por su API COM."
+  ],
+  "resultado": [
+    "159 modelos de pieza y 42 ensamblajes, con la masa comparada con la del plano.",
+    "Ensamblaje general de 168 componentes y 504 relaciones, sin errores al abrir.",
+    "Interferencias de 182 a 124; las restantes son ajustes y tolerancias del plano."
+  ],
+  "medio": {
+    "archivo": "media/demo.gif",
+    "pie": "Ensamblaje general real, web de seguimiento de planos y pieza de ejemplo creada por código en SolidWorks",
+    "portada": "media/portada.png"
+  },
+  "funcionalidades": [
+    { "nombre": "Lectura de planos PDF", "descripcion": "Saca cajetín, listas de materiales, cotas y trazos vectoriales de cada plano.", "icono": "file-text" },
+    { "nombre": "Piezas por código", "descripcion": "Croquis, extrusiones, revoluciones y cortes en SolidWorks desde Python.", "icono": "box", "imagen": "media/pieza_ejemplo.png" },
+    { "nombre": "Validación contra el plano", "descripcion": "Compara la masa con la del cajetín y superpone el modelo a las vistas del PDF.", "icono": "scale" },
+    { "nombre": "Montaje automático", "descripcion": "Ensamblaje general de 168 componentes y 504 relaciones, generado por código.", "icono": "boxes", "imagen": "media/general.png" },
+    { "nombre": "Control de interferencias", "descripcion": "Detecta choques con SolidWorks y con mallas, y corrige posiciones y piezas.", "icono": "scan-search" },
+    { "nombre": "Web de seguimiento", "descripcion": "Tabla web local: cada plano pendiente, validado o a revisión, con masas y notas.", "icono": "list-checks", "imagen": "media/seguimiento.png" }
+  ]
+}
