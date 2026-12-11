@@ -1,0 +1,35 @@
+{
+  "titulo": "DOCENT-IA",
+  "subtitulo": "Plataforma para crear, validar y subir al Campus Virtual una asignatura completa",
+  "autores": ["Miguel Muñiz Calvente"],
+  "categoria": "Docencia",
+  "herramientas_ia": ["Antigravity", "Gemini", "Claude", "NotebookLM"],
+  "fecha": "2026-09",
+  "enlace": "",
+  "problema": [
+    "Apuntes, PPT y problemas de examen repartidos en PDF y Word, difíciles de actualizar.",
+    "Subir a mano 18 temas al Campus Virtual habría llevado cientos de horas."
+  ],
+  "contexto": [
+    "Resistencia de Materiales en la EP de Mieres, con temario común a otros 8 grados.",
+    "Proyecto de innovación docente 2026-27 con clase invertida y revisión del profesor."
+  ],
+  "resultado": [
+    "18 temas en Markdown: 69 píldoras, 19 cuestionarios y 61 ejercicios resueltos.",
+    "Plataforma web con el árbol del curso, editor con LaTeX, validación y asistente IA.",
+    "8 scripts con Playwright crean las secciones y suben libros y cuestionarios a Moodle."
+  ],
+  "medio": {
+    "archivo": "media/demo.gif",
+    "portada": "media/portada.png",
+    "pie": "Editor de píldoras, cuestionario, alta en Moodle (curso difuminado), HTML autónomo, simulador y ejercicio"
+  },
+  "funcionalidades": [
+    { "nombre": "Árbol del curso", "descripcion": "18 temas con píldoras, cuestionarios, trabajo en clase y ejercicios, cada uno con estado", "icono": "list-tree", "imagen": "media/func_arbol.png" },
+    { "nombre": "Editor con vista previa", "descripcion": "Markdown y LaTeX a la izquierda y el resultado formateado a la derecha, al instante", "icono": "file-pen-line", "imagen": "media/func_editor.png" },
+    { "nombre": "Validación del profesor", "descripcion": "Cada recurso se marca como validado; si se edita después, vuelve a pendiente", "icono": "check-check" },
+    { "nombre": "Asistente IA", "descripcion": "Gemini revisa la píldora abierta siguiendo el manual de estilo de la asignatura", "icono": "bot" },
+    { "nombre": "HTML autónomo y Moodle", "descripcion": "Píldoras en HTML con las figuras incrustadas, libros en ZIP y cuestionarios en XML y GIFT", "icono": "file-code", "imagen": "media/func_html.png" },
+    { "nombre": "Subida al Campus Virtual", "descripcion": "Crea las secciones del tema y sube libros, cuestionarios y ejercicios con Playwright", "icono": "cloud-upload", "imagen": "media/func_campus.png" }
+  ]
+}
