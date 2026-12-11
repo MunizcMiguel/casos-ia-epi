@@ -7,6 +7,10 @@ node_modules/
 /vista_previa/
 /_site/
 
+# Archivos de trabajo de los agentes (capturas, listas de ffmpeg) y zips de entrega
+/trabajo/
+/*.zip
+
 # Configuración local de Claude Code
 /.claude/
 

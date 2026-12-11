@@ -46,7 +46,11 @@ const MEDIO = { etiqueta: 'IMÁGENES DEL RESULTADO', icono: 'monitor-play', colo
 const COLORES_FUNC = ['accent1', 'accent2', 'accent3'];
 
 // Límites de texto: con ellos todo cabe en la diapositiva sin desbordarse.
-const LIMITES = { titulo: 32, subtitulo: 85, vineta: 85, pie: 110, categoria: 14, func_nombre: 30, func_descripcion: 90, funcionalidades: 12 };
+const LIMITES = { titulo: 32, subtitulo: 85, vineta: 85, pie: 110, categoria: 14, linea_meta: 50, func_nombre: 30, func_descripcion: 90, funcionalidades: 12 };
+// Comprueba la longitud de un texto y, si se pasa, dice cuántos caracteres sobran.
+const largo = (texto, max, que, error, consejo = '') => {
+	if (texto && texto.length > max) error(`${que} tiene ${texto.length} caracteres (máx. ${max}: sobran ${texto.length - max}).${consejo}`);
+};
 const FUNC_POR_DIAPOSITIVA = 6;
 const CASOS_POR_INDICE = 18;
 const FORMATOS_MEDIO = ['.gif', '.png', '.jpg', '.jpeg'];
@@ -185,11 +189,14 @@ function cargarCasos(solo) {
 		for (const campo of ['titulo', 'subtitulo', 'categoria', 'fecha']) if (!c[campo]) e(`falta "${campo}"`);
 		if (c.enlace && !/^https?:\/\/\S+$/.test(c.enlace)) e('"enlace" debe ser una URL completa (https://…) o quedar vacío');
 		if (!Array.isArray(c.autores) || !c.autores.length) e('"autores" debe ser una lista con al menos un nombre');
+		else largo(c.autores.join(', '), LIMITES.linea_meta, `"autores" (en total, separados por comas)`, e, ' Abrevia los nombres, p. ej. «A. García López».');
 		if (!Array.isArray(c.herramientas_ia) || !c.herramientas_ia.length) e('"herramientas_ia" debe ser una lista con al menos una herramienta');
-		if (c.fecha && !/^\d{4}-\d{2}$/.test(c.fecha)) e('"fecha" debe tener el formato AAAA-MM');
-		if (c.titulo && c.titulo.length > LIMITES.titulo) e(`el título tiene ${c.titulo.length} caracteres (máx. ${LIMITES.titulo})`);
-		if (c.subtitulo && c.subtitulo.length > LIMITES.subtitulo) e(`el subtítulo tiene ${c.subtitulo.length} caracteres (máx. ${LIMITES.subtitulo})`);
-		if (c.categoria && c.categoria.length > LIMITES.categoria) e(`la categoría tiene ${c.categoria.length} caracteres (máx. ${LIMITES.categoria})`);
+		else largo(`IA: ${c.herramientas_ia.join(' · ')}`, LIMITES.linea_meta, `la línea «IA: ${c.herramientas_ia.join(' · ')}»`, e, ' Deja solo las herramientas principales.');
+		if (c.fecha && !/^\d{4}-(0[1-9]|1[0-2])$/.test(c.fecha)) e('"fecha" debe tener el formato AAAA-MM, con un mes entre 01 y 12');
+		largo(c.titulo, LIMITES.titulo, 'el título', e);
+		largo(c.subtitulo, LIMITES.subtitulo, 'el subtítulo', e);
+		if (/\.\s*$/.test(c.subtitulo || '')) aviso('el subtítulo no lleva punto final');
+		largo(c.categoria, LIMITES.categoria, 'la categoría', e);
 		for (const t of TARJETAS) {
 			const v = c[t.clave];
 			if (!Array.isArray(v) || !v.length) {
@@ -197,7 +204,7 @@ function cargarCasos(solo) {
 				continue;
 			}
 			if (v.length > t.max) e(`"${t.clave}" tiene ${v.length} viñetas (máx. ${t.max})`);
-			v.forEach((b, i) => b.length > LIMITES.vineta && e(`"${t.clave}" viñeta ${i + 1} tiene ${b.length} caracteres (máx. ${LIMITES.vineta})`));
+			v.forEach((b, i) => largo(b, LIMITES.vineta, `"${t.clave}" viñeta ${i + 1}`, e));
 		}
 		if (!c.medio || !c.medio.archivo) e('falta "medio.archivo" (imagen o GIF del resultado)');
 		else {
@@ -206,10 +213,11 @@ function cargarCasos(solo) {
 			if (!fs.existsSync(c._medio)) e(`no existe el archivo ${c.medio.archivo}`);
 			else if (!FORMATOS_MEDIO.includes(path.extname(c._medio).toLowerCase())) e(`formato no admitido en ${c.medio.archivo} (usa ${FORMATOS_MEDIO.join(', ')})`);
 			if (!c.medio.pie) e('falta "medio.pie" (pie de la imagen)');
-			else if (c.medio.pie.length > LIMITES.pie) e(`"medio.pie" tiene ${c.medio.pie.length} caracteres (máx. ${LIMITES.pie})`);
+			else largo(c.medio.pie, LIMITES.pie, '"medio.pie"', e);
 			if (c.medio.portada) {
 				c._portada = path.join(DIR_CASOS, carpeta, c.medio.portada);
 				if (!fs.existsSync(c._portada)) e(`no existe el archivo ${c.medio.portada}`);
+				else if (!FORMATOS_MEDIO.includes(path.extname(c._portada).toLowerCase())) e(`formato no admitido en ${c.medio.portada} (usa ${FORMATOS_MEDIO.join(', ')})`);
 			}
 		}
 		if (c.funcionalidades !== undefined) {
@@ -221,9 +229,9 @@ function cargarCasos(solo) {
 					const q = `funcionalidad ${i + 1}`;
 					desconocidos(f, CAMPOS_FUNC, ` en la ${q}`);
 					if (!f.nombre) e(`${q}: falta "nombre"`);
-					else if (f.nombre.length > LIMITES.func_nombre) e(`${q}: el nombre tiene ${f.nombre.length} caracteres (máx. ${LIMITES.func_nombre})`);
+					else largo(f.nombre, LIMITES.func_nombre, `${q}: el nombre`, e);
 					if (!f.descripcion) e(`${q}: falta "descripcion"`);
-					else if (f.descripcion.length > LIMITES.func_descripcion) e(`${q}: la descripción tiene ${f.descripcion.length} caracteres (máx. ${LIMITES.func_descripcion})`);
+					else largo(f.descripcion, LIMITES.func_descripcion, `${q}: la descripción`, e);
 					if (!f.icono || !fs.existsSync(path.join(__dirname, 'node_modules', 'lucide-static', 'icons', `${f.icono}.svg`)))
 						e(`${q}: icono "${f.icono}" no existe (nombres en https://lucide.dev/icons, p. ej. "calendar", "receipt", "car")`);
 					if (f.imagen) {
@@ -239,6 +247,7 @@ function cargarCasos(solo) {
 	}
 	if (errores.length) {
 		console.error(`\nNo se ha generado nada. Corrige estas fichas:\n  - ${errores.join('\n  - ')}\n`);
+		mostrarAvisos();
 		process.exit(1);
 	}
 	casos.forEach((c, i) => (c._n = String(i + 1).padStart(2, '0')));
@@ -660,7 +669,7 @@ body.diapositivas{height:100vh;height:100dvh;overflow:hidden}
   .etiqueta{margin-bottom:6px;min-height:22px}
   .medio .etiqueta{margin-left:50px;min-height:40px;margin-bottom:10px}
   .marco{margin:0 0 8px}
-  .func-img{aspect-ratio:2.6;margin-bottom:8px}
+  .func-img{aspect-ratio:${((celdasFunc()[0].w - 2 * F.imagen.img.x) / F.imagen.img.h).toFixed(3)};margin-bottom:8px}
   .func-img.sin-img{display:none}
   .func-nombre{min-height:40px}
   .entrada{padding:12px 14px}
