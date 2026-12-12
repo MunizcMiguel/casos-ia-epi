@@ -637,48 +637,44 @@ figcaption{position:absolute;font-style:italic;font-size:calc(12*var(--pt));line
 .con-imagen .func-desc{font-size:calc(12*var(--pt))}
 .pie,.num{font-size:calc(9*var(--pt));color:var(--accent5);display:flex;align-items:center}
 .num{justify-content:flex-end}
-/* Modo diapositivas (lo activa el script): una diapositiva a la vez, ajustada a la ventana. Sin JavaScript se ven todas seguidas. */
+/* Modo diapositivas (lo activa el script): una diapositiva a la vez, tan grande como quepa en la pantalla,
+   con los controles encima. Sin JavaScript se ven todas seguidas. */
 .controles{display:none}
-body.diapositivas{height:100vh;height:100dvh;overflow:hidden}
-.diapositivas .deck{height:100vh;height:100dvh;gap:0;padding:20px 20px 84px;justify-content:center}
-.diapositivas .slide{width:min(100%,calc((100vh - 104px) * 16 / 9));width:min(100%,calc((100dvh - 104px) * 16 / 9));flex:0 0 auto;animation:aparecer .25s ease}
+html,body.diapositivas{overscroll-behavior:none}
+body.diapositivas{height:100vh;height:100dvh;overflow:hidden;background:var(--dk1)}
+/* --ancho y --alto: la pantalla vista en horizontal. */
+.diapositivas .deck{--ancho:100vw;--alto:100vh;position:relative;width:var(--ancho);height:var(--alto);gap:0;padding:0;justify-content:center}
+@supports (height:100dvh){.diapositivas .deck{--alto:100dvh}}
+.diapositivas .slide,.diapositivas .controles{width:min(var(--ancho),calc(var(--alto) * 16 / 9))}
+.diapositivas .slide{flex:0 0 auto;border-radius:0;box-shadow:none;animation:aparecer .25s ease}
 .diapositivas .slide:not(.activa){display:none}
 @keyframes aparecer{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.diapositivas .slide{animation:none}}
-.diapositivas .controles{display:flex;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:10;align-items:center;gap:6px;padding:6px;background:var(--dk1);border-radius:999px;box-shadow:0 8px 24px rgba(27,26,51,.28)}
-.controles button{display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--lt1);cursor:pointer;transition:background .15s}
-.controles button:hover:not(:disabled),.controles button:focus-visible{background:var(--accent1);outline:none}
-.controles button:disabled{opacity:.3;cursor:default}
-.controles [hidden]{display:none}
-.controles button svg{width:22px;height:22px}
-.controles .principal{background:var(--accent1)}
-.controles .principal:hover:not(:disabled){background:var(--folHlink)}
-.contador{min-width:64px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums;color:var(--accent4)}
-.controles .separador{width:1px;height:24px;background:rgba(255,255,255,.18);margin:0 2px}
-@media screen and (max-width:760px){
-  body.diapositivas{height:auto;overflow:visible}
-  .diapositivas .deck{height:auto;min-height:100dvh;padding:12px 10px 88px;justify-content:flex-start}
-  .diapositivas .slide{width:100%}
-  .slide{aspect-ratio:auto;padding:22px 18px;display:flex;flex-direction:column;gap:14px;--pt:1.35px}
-  .slide .a,.slide .etiqueta,.slide .vinetas,.slide .marco,.slide figcaption,.slide .func-nombre,.slide .func-desc,.slide .func-img{position:static;inset:auto!important;width:auto!important;height:auto!important}
-  .portada{padding-bottom:28px}
-  .portada .circulo{width:56px!important}
-  .tarjeta,.medio{position:relative!important;padding:16px 16px 16px 66px}
-  .medio{padding:16px}
-  .tarjeta .circulo,.medio .circulo{position:absolute!important;left:14px!important;top:14px!important;width:40px!important}
-  .etiqueta{margin-bottom:6px;min-height:22px}
-  .medio .etiqueta{margin-left:50px;min-height:40px;margin-bottom:10px}
-  .marco{margin:0 0 8px}
-  .func-img{aspect-ratio:${((celdasFunc()[0].w - 2 * F.imagen.img.x) / F.imagen.img.h).toFixed(3)};margin-bottom:8px}
-  .func-img.sin-img{display:none}
-  .func-nombre{min-height:40px}
-  .entrada{padding:12px 14px}
-  .cabecera-derecha{align-items:flex-start}.meta{text-align:left}
-  .pie,.num{display:none}
+/* Móvil en vertical: la presentación se muestra girada, así que hay que poner el móvil en horizontal para verla. */
+@media screen and (orientation:portrait) and (max-width:600px){
+  .diapositivas .deck{--ancho:100vh;--alto:100vw;position:fixed;top:0;left:0;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
+  @supports (height:100dvh){.diapositivas .deck{--ancho:100dvh}}
 }
+/* Controles: una capa del tamaño de la diapositiva, encima de ella. Se ocultan solos y vuelven al mover el ratón o tocar la pantalla. */
+.diapositivas .controles{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);aspect-ratio:16/9;z-index:10;container-type:inline-size;--pt:calc(100cqw / 960);pointer-events:none;transition:opacity .3s}
+.controles button,.controles .barra{pointer-events:auto}
+.diapositivas .controles.oculto{opacity:0}
+.diapositivas .controles.oculto *{pointer-events:none}
+.controles button{display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:rgba(27,26,51,.6);color:var(--lt1);cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 4px 14px rgba(27,26,51,.25);transition:background .15s;-webkit-tap-highlight-color:transparent}
+.controles button:hover,.controles button:focus-visible{background:var(--accent1);outline:none}
+.controles [hidden]{display:none}
+.controles .lado{position:absolute;top:50%;transform:translateY(-50%);width:max(40px,calc(34*var(--pt)));height:max(40px,calc(34*var(--pt)))}
+.controles .lado svg{width:58%;height:58%}
+.controles .lado:disabled{visibility:hidden}
+#anterior{left:max(4px,calc(5*var(--pt)))}
+#siguiente{right:max(4px,calc(5*var(--pt)))}
+.controles .barra{position:absolute;right:calc(10*var(--pt));bottom:calc(8*var(--pt));display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(27,26,51,.75);box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.controles .barra button{width:32px;height:32px;background:transparent;box-shadow:none}
+.controles .barra button svg{width:18px;height:18px}
+.contador{padding:0 6px 0 10px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--lt1)}
+@media (prefers-reduced-motion:reduce){.diapositivas .slide{animation:none}.diapositivas .controles{transition:none}}
 @media print{
   body,body.diapositivas{background:var(--lt1);height:auto;overflow:visible}
-  .deck,.diapositivas .deck{display:block;height:auto;padding:0}
+  .deck,.diapositivas .deck{display:block;position:static;width:auto;height:auto;padding:0;transform:none}
   .slide,.diapositivas .slide{display:block!important;width:13.333in;height:7.5in;border-radius:0;box-shadow:none;break-after:page;break-inside:avoid;animation:none}
   .slide:last-child{break-after:auto}
   .controles,.diapositivas .controles{display:none}
@@ -689,15 +685,16 @@ body.diapositivas{height:100vh;height:100dvh;overflow:hidden}
 <body>
 <main class="deck">
 ${secciones.join('\n')}
-</main>
-<nav class="controles" aria-label="Navegación entre diapositivas">
-  <button type="button" id="anterior" title="Anterior (←)" aria-label="Diapositiva anterior">${icono('chevron-left')}</button>
-  <span class="contador" id="contador" aria-live="polite"></span>
-  <button type="button" id="siguiente" class="principal" title="Siguiente (→ o espacio)" aria-label="Diapositiva siguiente">${icono('chevron-right')}</button>
-  <span class="separador" aria-hidden="true"></span>
-  <button type="button" id="ir-indice" title="Índice (I)" aria-label="Ir al índice">${icono('layout-grid')}</button>
-  <button type="button" id="pantalla-completa" title="Pantalla completa (F)" aria-label="Pantalla completa">${icono('maximize')}</button>
+<nav class="controles" id="controles" aria-label="Navegación entre diapositivas">
+  <button type="button" id="anterior" class="lado" title="Anterior (←)" aria-label="Diapositiva anterior">${icono('chevron-left')}</button>
+  <button type="button" id="siguiente" class="lado" title="Siguiente (→ o espacio)" aria-label="Diapositiva siguiente">${icono('chevron-right')}</button>
+  <div class="barra">
+    <span class="contador" id="contador" aria-live="polite"></span>
+    <button type="button" id="ir-indice" title="Índice (I)" aria-label="Ir al índice">${icono('layout-grid')}</button>
+    <button type="button" id="pantalla-completa" title="Pantalla completa (F)" aria-label="Pantalla completa">${icono('maximize')}</button>
+  </div>
 </nav>
+</main>
 <script>
 // Modo diapositivas: una a la vez, con botones, teclado (← → espacio Inicio Fin I F) y deslizamiento en pantallas táctiles.
 // Cada diapositiva tiene su dirección (#caso-05), así que los enlaces del índice y de la portada llevan a ella.
@@ -706,6 +703,17 @@ ${secciones.join('\n')}
   if (!slides.length) return;
   document.body.classList.add('diapositivas');
   const $ = (id) => document.getElementById(id);
+  // Los controles se ocultan tras unos segundos quietos y vuelven al mover el ratón, tocar la pantalla o tabular.
+  const controles = $('controles');
+  let espera;
+  const reposo = () => { if (!controles.matches(':hover') && !controles.querySelector(':focus-visible')) controles.classList.add('oculto'); };
+  const despertar = () => { controles.classList.remove('oculto'); clearTimeout(espera); espera = setTimeout(reposo, 3000); };
+  document.addEventListener('pointermove', despertar, { passive: true });
+  document.addEventListener('pointerdown', despertar, { passive: true });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Tab') despertar(); });
+  despertar();
+  // Misma condición que el CSS que gira la presentación en un móvil en vertical.
+  const girada = matchMedia('screen and (orientation:portrait) and (max-width:600px)');
   const indice = slides.findIndex((s) => s.classList.contains('indice'));
   if (indice === -1) $('ir-indice').hidden = true;
   if (!document.fullscreenEnabled) $('pantalla-completa').hidden = true;
@@ -733,7 +741,11 @@ ${secciones.join('\n')}
     const i = slides.findIndex((s) => '#' + s.id === decodeURIComponent(location.hash));
     mostrar(i === -1 ? 0 : i, false);
   };
-  const pantallaCompleta = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+  // En pantalla completa, Android deja además bloquear el giro en horizontal.
+  const pantallaCompleta = () => {
+    if (document.fullscreenElement) return document.exitFullscreen();
+    document.documentElement.requestFullscreen().then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
+  };
   $('anterior').addEventListener('click', () => mostrar(actual - 1));
   $('siguiente').addEventListener('click', () => mostrar(actual + 1));
   $('ir-indice').addEventListener('click', () => mostrar(indice));
@@ -751,8 +763,10 @@ ${secciones.join('\n')}
   document.addEventListener('touchstart', (e) => { if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } }, { passive: true });
   document.addEventListener('touchend', (e) => {
     if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    let dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
     x0 = null;
+    // Con la presentación girada, «a la izquierda» en la diapositiva es «hacia arriba» en la pantalla.
+    if (girada.matches) [dx, dy] = [dy, -dx];
     if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) mostrar(actual + (dx < 0 ? 1 : -1));
   }, { passive: true });
   desdeDireccion();
