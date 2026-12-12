@@ -1,9 +1,8 @@
 # Ficha de tu proyecto para el catálogo «Casos de uso de IA» del Grupo IA EPI
 
-> **Profesor/a:** copia este archivo entero en el agente de IA con el que desarrollaste tu proyecto (Claude Code, Codex, Antigravity, Cursor, Copilot…), con el agente abierto en la carpeta del proyecto. Si el agente puede leer páginas web, basta con escribirle:
-> *«Lee https://github.com/MunizcMiguel/casos-ia-epi/blob/main/INSTRUCCIONES_AGENTE.md y síguelo paso a paso para preparar la ficha de este proyecto.»*
+> **Profesor/a:** abre el agente de IA con el que desarrollaste tu proyecto (Claude Code, Codex, Antigravity, Cursor, Copilot…) en la carpeta del proyecto y pégale el texto del apartado *Añade tu caso* de https://github.com/MunizcMiguel/casos-ia-epi. Si no puedes, copia en el agente este archivo entero.
 >
-> El agente preparará la ficha, te enseñará el PowerPoint y el HTML que saldrán con tu caso y, cuando des el visto bueno, dejará un zip listo para enviar a Miguel Muñiz Calvente.
+> El agente preparará la ficha y te enseñará el PowerPoint y el HTML que saldrán con tu caso: esa vista previa es para ti. Cuando des el visto bueno, dejará un zip listo para enviar a Miguel Muñiz Calvente.
 
 ---
 
@@ -19,7 +18,7 @@ Cada caso ocupa una diapositiva con cuatro tarjetas fijas: **Problema / reto**, 
 Al terminar entregarás:
 
 1. Una carpeta `casos/99-<nombre-corto>/` con `caso.json` y una carpeta `media/` con el GIF o las imágenes.
-2. Una vista previa de tu caso, en PowerPoint y en HTML, que habrás revisado tú y después el profesor.
+2. Una vista previa de tu caso, en PowerPoint y en HTML, que habrás revisado tú y después el profesor. Es para el profesor: no va en el zip.
 3. Un zip de esa carpeta, para que el profesor lo envíe.
 
 Reglas generales:
@@ -319,5 +318,5 @@ Termina con un mensaje breve:
 
 - Qué dice la ficha: título, subtítulo y las viñetas.
 - Qué enseña el GIF y qué has difuminado o dejado fuera.
-- Las rutas de la vista previa y del zip.
+- Las rutas completas de la vista previa (`.pptx` y `.html`) y del zip. Recuérdale que la vista previa es suya y no hace falta enviarla, y que si borra la carpeta de la plantilla se borra también la vista previa: si quiere conservarla, que la copie antes.
 - Lo que haya quedado pendiente o dudoso.

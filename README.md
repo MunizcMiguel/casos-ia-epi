@@ -13,15 +13,41 @@ La web se ve como una presentación, una diapositiva cada vez y tan grande como 
 
 ## Añade tu caso
 
-No hace falta que escribas ni diseñes nada: lo prepara el mismo agente de IA con el que desarrollaste el proyecto.
+No hace falta que escribas ni diseñes nada: lo prepara el mismo agente de IA con el que desarrollaste el proyecto. Al terminar tendrás:
+
+- una **vista previa** con tus diapositivas, en PowerPoint y en HTML, que es para ti;
+- un **zip** con la carpeta de tu caso, para enviárselo a Miguel Muñiz Calvente.
+
+Pasos:
 
 1. Abre ese agente (Claude Code, Codex, Antigravity, Cursor…) en la carpeta de tu proyecto.
-2. Escríbele:
-   > Lee https://github.com/MunizcMiguel/casos-ia-epi/blob/main/INSTRUCCIONES_AGENTE.md y síguelo paso a paso para preparar la ficha de este proyecto.
+2. Copia este texto y pégaselo:
 
-   Si tu agente no puede abrir páginas web, copia y pega entero el contenido de [INSTRUCCIONES_AGENTE.md](INSTRUCCIONES_AGENTE.md).
-3. El agente te hará algunas preguntas y te enseñará el **PowerPoint y el HTML con tu caso**. Revísalos y pídele los cambios que quieras.
-4. Cuando te guste, el agente dejará un **zip** con la carpeta de tu caso. Envíaselo a Miguel Muñiz Calvente por correo o Teams.
+   ```text
+   Quiero añadir este proyecto al catálogo «Casos de uso de IA» del Grupo IA EPI
+   (Escuela Politécnica de Ingeniería de Gijón, Universidad de Oviedo).
+
+   Las instrucciones están en
+   https://github.com/MunizcMiguel/casos-ia-epi/blob/main/INSTRUCCIONES_AGENTE.md
+   Léelas enteras antes de empezar y síguelas paso a paso. Si no puedes abrir
+   páginas web, clona https://github.com/MunizcMiguel/casos-ia-epi.git en una
+   carpeta fuera de este proyecto y lee ahí INSTRUCCIONES_AGENTE.md.
+
+   Al terminar quiero dos cosas:
+   1. Una vista previa con mis diapositivas, en PowerPoint y en HTML. Ábremela
+      y haz los cambios que te pida hasta que te dé el visto bueno.
+   2. Un zip solo con la carpeta de mi caso, para enviárselo a Miguel Muñiz Calvente.
+   Dime dónde has dejado las dos cosas.
+
+   No modifiques nada de este proyecto y no envíes nada tú. Lo que vaya en el
+   zip se publicará en una web abierta: sin datos personales, claves ni
+   información confidencial. Pregúntame lo que no puedas averiguar.
+   ```
+
+3. El agente te hará algunas preguntas y te enseñará tus diapositivas. Revísalas y pídele los cambios que quieras.
+4. Cuando te gusten, envía el zip a Miguel Muñiz Calvente por correo o Teams. La vista previa no hace falta enviarla: guárdala o enséñala cuando quieras.
+
+Si tienes varios proyectos, repite los pasos en cada uno, con el agente abierto en su carpeta. Cada proyecto lleva su propio zip.
 
 Lo que entregues se publicará en la web abierta: el agente comprueba que no haya datos personales, claves ni información confidencial, pero la revisión final es tuya.
 
