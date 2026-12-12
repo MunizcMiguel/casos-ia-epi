@@ -2,6 +2,7 @@
   "titulo": "Web Cátedra Ikerlan",
   "subtitulo": "Rediseño y migración de la web de la Cátedra fuera de Wix, sin perder contenido",
   "autores": ["Miguel Muñiz Calvente"],
+  "bloque": "Transferencia",
   "categoria": "Web",
   "herramientas_ia": ["Claude Code"],
   "fecha": "2026-10",

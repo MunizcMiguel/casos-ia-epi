@@ -2,6 +2,7 @@
   "titulo": "Solicitud DOCENTIA",
   "subtitulo": "Con el CV ya volcado en la base del CVN, la IA cumplimenta los anexos de DOCENTIA",
   "autores": ["Miguel Muñiz Calvente"],
+  "bloque": "Solicitudes y convocatorias",
   "categoria": "Documentación",
   "herramientas_ia": ["Antigravity"],
   "fecha": "2026-11",

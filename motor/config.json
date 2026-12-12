@@ -4,5 +4,13 @@
   "institucion": "Escuela Politécnica de Ingeniería de Gijón · Universidad de Oviedo",
   "descripcion": "Proyectos reales desarrollados con agentes de IA por el profesorado: el problema, su contexto, el resultado y una demostración.",
   "pie": "Grupo IA EPI · Escuela Politécnica de Ingeniería de Gijón",
-  "archivo_salida": "Casos_IA_EPI"
+  "archivo_salida": "Casos_IA_EPI",
+  "bloques": [
+    { "nombre": "Docencia", "icono": "graduation-cap" },
+    { "nombre": "Investigación", "icono": "microscope" },
+    { "nombre": "Transferencia", "icono": "factory" },
+    { "nombre": "Solicitudes y convocatorias", "icono": "file-pen-line" },
+    { "nombre": "Gestión", "icono": "briefcase" },
+    { "nombre": "Otras", "icono": "shapes" }
+  ]
 }

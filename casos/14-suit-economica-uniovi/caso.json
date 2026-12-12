@@ -2,6 +2,7 @@
   "titulo": "Gestión económica Uniovi",
   "subtitulo": "Bloque de investigación de Suit Uniovi: saldos UXXI, compras 63340 y Carpeta",
   "autores": ["Miguel Muñiz Calvente"],
+  "bloque": "Gestión",
   "categoria": "Suit Uniovi",
   "herramientas_ia": ["Antigravity", "Claude Code"],
   "fecha": "2026-10",

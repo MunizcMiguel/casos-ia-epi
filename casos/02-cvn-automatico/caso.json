@@ -2,6 +2,7 @@
   "titulo": "CVN automático",
   "subtitulo": "Gestión local del currículum con la norma CVN de FECYT, alimentada con IA",
   "autores": ["Miguel Muñiz Calvente"],
+  "bloque": "Solicitudes y convocatorias",
   "categoria": "Herramienta",
   "herramientas_ia": ["Claude Code"],
   "fecha": "2026-10",

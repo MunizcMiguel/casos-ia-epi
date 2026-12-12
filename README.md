@@ -7,6 +7,8 @@ Catálogo de proyectos reales que el profesorado de la Escuela Politécnica de I
 
 Las dos versiones se generan a la vez desde una misma fuente, una ficha `caso.json` por proyecto, así que siempre tienen el mismo contenido.
 
+Los casos se agrupan en seis bloques, según para qué sirven: **Docencia**, **Investigación**, **Transferencia**, **Solicitudes y convocatorias**, **Gestión** y **Otras**. El índice los muestra agrupados y cada caso lleva su bloque encima del título. Un bloque sin casos no aparece.
+
 La web se ve como una presentación, una diapositiva cada vez y tan grande como quepa en la pantalla: se pasa con las flechas de los lados de la diapositiva (se ocultan solas y vuelven al mover el ratón o tocar la pantalla), con las flechas del teclado o deslizando el dedo en el móvil. En un móvil en vertical la presentación sale girada, para verla en horizontal. `I` lleva al índice y `F` pone la pantalla completa (en Android, además, la deja fija en horizontal). Cada diapositiva tiene su propia dirección (por ejemplo, `…/casos-ia-epi/#caso-05`) para enlazarla directamente. Al imprimir, salen todas, una por página.
 
 ## Añade tu caso
@@ -38,7 +40,7 @@ node generar.js --solo 04-ganaderia  # vista previa de un caso en vista_previa/
 Para integrar un caso recibido:
 
 1. Descomprime el zip en `casos/`.
-2. Renombra la carpeta con el prefijo que le toque. Los casos se ordenan alfabéticamente por carpeta y se numeran según ese orden: `05b-…` va entre `05-…` y `06-…`.
+2. Comprueba que el campo `bloque` de la ficha es el adecuado y renombra la carpeta con el prefijo que le toque. Los casos se ordenan por bloque (en el orden de `motor/config.json`) y, dentro de cada bloque, alfabéticamente por carpeta; se numeran según ese orden. El prefijo solo decide la posición dentro del bloque: `05b-…` va detrás de `05-…`.
 3. Ejecuta `node generar.js --validar` y luego `node generar.js`, y revisa el resultado.
 4. Haz *commit* y *push* a `main`. GitHub Actions vuelve a generar el catálogo y publica la web en unos minutos (ver `.github/workflows/publicar.yml`).
 
@@ -50,7 +52,7 @@ Las carpetas que empiezan por `_` se ignoran, salvo que se pidan con `--solo`.
 casos/<NN-nombre>/caso.json      ficha del caso (textos)
 casos/<NN-nombre>/media/         GIF e imágenes
 motor/generar.js                 generador del PPTX y del HTML: estilo, geometría y validación
-motor/config.json                título, grupo, institución y pie
+motor/config.json                título, grupo, institución, pie y bloques (nombre, icono y orden)
 motor/lib/apply_theme.js         escribe los colores del tema en el PPTX
 INSTRUCCIONES_AGENTE.md          lo que siguen los agentes para preparar una ficha
 ```

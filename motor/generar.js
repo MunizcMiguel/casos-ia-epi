@@ -52,13 +52,15 @@ const largo = (texto, max, que, error, consejo = '') => {
 	if (texto && texto.length > max) error(`${que} tiene ${texto.length} caracteres (máx. ${max}: sobran ${texto.length - max}).${consejo}`);
 };
 const FUNC_POR_DIAPOSITIVA = 6;
-const CASOS_POR_INDICE = 18;
 const FORMATOS_MEDIO = ['.gif', '.png', '.jpg', '.jpeg'];
 // Tamaño recomendado de cada medio (MB): por encima, el HTML pesa demasiado para abrirlo en el móvil.
 const MAX_MB = { '.gif': 3, '.png': 1.5, '.jpg': 1.5, '.jpeg': 1.5 };
-const CAMPOS = ['titulo', 'subtitulo', 'autores', 'categoria', 'herramientas_ia', 'fecha', 'enlace', 'problema', 'contexto', 'resultado', 'medio', 'funcionalidades'];
+const CAMPOS = ['titulo', 'subtitulo', 'autores', 'bloque', 'categoria', 'herramientas_ia', 'fecha', 'enlace', 'problema', 'contexto', 'resultado', 'medio', 'funcionalidades'];
 const CAMPOS_MEDIO = ['archivo', 'pie', 'portada'];
 const CAMPOS_FUNC = ['nombre', 'descripcion', 'icono', 'imagen'];
+// Bloques del catálogo (config.json), en el orden en que salen. Cada caso va en uno; el color se reparte por turnos.
+const BLOQUES = CONFIG.bloques.map((b, i) => ({ ...b, color: ['accent1', 'accent2', 'accent3'][i % 3] }));
+const bloqueDe = (c) => BLOQUES.find((b) => b.nombre === c.bloque);
 // Avisos: no impiden generar, pero conviene corregirlos.
 const AVISOS = [];
 
@@ -79,6 +81,7 @@ const G = {
 	medio: { x: 6.45, y: 1.5, w: 6.283, h: 5.48 },
 	pie: { x: 0.6, y: 7.1, w: 9, h: 0.25 },
 	num: { x: 11.733, y: 7.1, w: 1.0, h: 0.25 },
+	bloque: { x: 0.6, y: 0.13, w: 6, h: 0.24 }, // bloque del caso, encima del título
 };
 // Posiciones dentro de cada tarjeta del caso (relativas a su esquina superior izquierda).
 const T = { circulo: { x: 0.22, y: 0.18, d: 0.5 }, etiqueta: { x: 0.9, y: 0.2, h: 0.28 }, texto: { x: 0.9, y: 0.5, margenDer: 0.2, margenInf: 0.08 } };
@@ -98,7 +101,55 @@ function celdas(area, cols, filas, gx, gy) {
 	return Array.from({ length: cols * filas }, (_, i) => ({ x: area.x + (i % cols) * (w + gx), y: area.y + Math.floor(i / cols) * (h + gy), w, h }));
 }
 const celdasFunc = () => celdas(G.cuerpo, 3, 2, 0.3, 0.3);
-const celdasIndice = () => celdas(G.cuerpo, 3, 6, 0.3, 0.16);
+
+// Índice agrupado por bloques: cada bloque es una cabecera y sus casos debajo, en 3 columnas que se leen de arriba abajo.
+// Un bloque que no cabe en lo que queda de columna empieza en la siguiente; si no cabe en una columna entera, se parte
+// y sigue con su cabecera repetida. Cuando se llenan las 3 columnas, el índice continúa en otra diapositiva.
+const IDX = { cols: 3, hueco: 0.3, cabecera: 0.34, trasCabecera: 0.06, entrada: 0.5, entreEntradas: 0.07, entreBloques: 0.22 };
+function paginasIndice(casos) {
+	const a = G.cuerpo;
+	const fin = a.y + a.h + 1e-6;
+	const w = (a.w - IDX.hueco * (IDX.cols - 1)) / IDX.cols;
+	const alto = (n) => IDX.cabecera + IDX.trasCabecera + n * IDX.entrada + (n - 1) * IDX.entreEntradas;
+	const paginas = [[]];
+	let col = 0;
+	let y = a.y;
+	const saltar = () => {
+		y = a.y;
+		if (++col === IDX.cols) {
+			col = 0;
+			paginas.push([]);
+		}
+	};
+	const poner = (item, h) => {
+		paginas[paginas.length - 1].push({ ...item, x: a.x + col * (w + IDX.hueco), y, w, h });
+		y += h;
+	};
+	const cabecera = (bloque, n, sigue) => {
+		poner({ tipo: 'bloque', bloque, n, sigue }, IDX.cabecera);
+		y += IDX.trasCabecera;
+	};
+	for (const bloque of BLOQUES) {
+		const suyos = casos.filter((c) => c.bloque === bloque.nombre);
+		if (!suyos.length) continue;
+		if (y > a.y) {
+			const entero = y + IDX.entreBloques + alto(suyos.length) <= fin; // cabe entero en lo que queda
+			const cabeEnVacia = alto(suyos.length) <= a.h; // cabe entero en una columna vacía
+			const minimo = y + IDX.entreBloques + alto(1) <= fin; // caben al menos la cabecera y un caso
+			if (entero || (!cabeEnVacia && minimo)) y += IDX.entreBloques;
+			else saltar();
+		}
+		cabecera(bloque, suyos.length, false);
+		suyos.forEach((caso, i) => {
+			if (i > 0 && y + IDX.entreEntradas + IDX.entrada > fin) {
+				saltar();
+				cabecera(bloque, suyos.length, true);
+			} else if (i > 0) y += IDX.entreEntradas;
+			poner({ tipo: 'caso', caso }, IDX.entrada);
+		});
+	}
+	return paginas;
+}
 
 // ───────────────────────── Utilidades ─────────────────────────
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
@@ -187,6 +238,9 @@ function cargarCasos(solo) {
 		};
 		desconocidos(c, CAMPOS, '');
 		for (const campo of ['titulo', 'subtitulo', 'categoria', 'fecha']) if (!c[campo]) e(`falta "${campo}"`);
+		const bloques = BLOQUES.map((b) => `"${b.nombre}"`).join(', ');
+		if (!c.bloque) e(`falta "bloque": uno de ${bloques}`);
+		else if (!bloqueDe(c)) e(`"bloque" es "${c.bloque}" y debe ser uno de ${bloques}, escrito igual (con tildes y mayúscula inicial)`);
 		if (c.enlace && !/^https?:\/\/\S+$/.test(c.enlace)) e('"enlace" debe ser una URL completa (https://…) o quedar vacío');
 		if (!Array.isArray(c.autores) || !c.autores.length) e('"autores" debe ser una lista con al menos un nombre');
 		else largo(c.autores.join(', '), LIMITES.linea_meta, `"autores" (en total, separados por comas)`, e, ' Abrevia los nombres, p. ej. «A. García López».');
@@ -250,6 +304,8 @@ function cargarCasos(solo) {
 		mostrarAvisos();
 		process.exit(1);
 	}
+	// Orden: por bloques y, dentro de cada uno, por carpeta. La numeración sigue ese orden.
+	casos.sort((p, q) => BLOQUES.indexOf(bloqueDe(p)) - BLOQUES.indexOf(bloqueDe(q)));
 	casos.forEach((c, i) => (c._n = String(i + 1).padStart(2, '0')));
 	return casos;
 }
@@ -276,12 +332,17 @@ const mostrarAvisos = () => AVISOS.length && console.warn(`\nAvisos (no impiden 
 // Tres líneas como máximo: autores / herramientas de IA / fecha (+ enlace en la misma línea).
 const lineasMeta = (c) => [c.autores.join(', '), `IA: ${c.herramientas_ia.join(' · ')}`, fecha(c.fecha) + (c.enlace ? ' · ' : '')];
 const textoChip = (c) => `${c.categoria} · Caso ${c._n}`;
-const recuento = (casos) => `${casos.length} ${casos.length === 1 ? 'caso' : 'casos'}`;
+const nCasos = (n) => `${n} ${n === 1 ? 'caso' : 'casos'}`;
+const recuento = (casos) => nCasos(casos.length);
+const subtituloIndice = (casos) => {
+	const n = new Set(casos.map((c) => c.bloque)).size;
+	return `${recuento(casos)} en ${n} ${n === 1 ? 'bloque' : 'bloques'} · pulsa en uno para ir a su diapositiva`;
+};
 
 // Orden de las diapositivas: portada, índice, y por cada caso su diapositiva y las de funcionalidades.
 function planificar(casos) {
 	const plan = [{ tipo: 'portada' }];
-	if (casos.length >= 3) trozos(casos, CASOS_POR_INDICE).forEach((grupo, i, a) => plan.push({ tipo: 'indice', grupo, pagina: i + 1, paginas: a.length }));
+	if (casos.length >= 3) paginasIndice(casos).forEach((items, i, a) => plan.push({ tipo: 'indice', items, pagina: i + 1, paginas: a.length }));
 	for (const caso of casos) {
 		plan.push({ tipo: 'caso', caso });
 		if (caso.funcionalidades) {
@@ -369,11 +430,13 @@ async function generarPPTX(casos, plan, miniaturas, salida) {
 		const meta = lineasMeta(c).map((t, i, a) => ({ text: t, options: { breakLine: i < a.length - 1 } }));
 		if (c.enlace) meta.push({ text: dominio(c.enlace), options: { hyperlink: { url: c.enlace } } });
 		s.addText(meta, { placeholder: 'meta' });
+		s.addText(c.bloque.toUpperCase(), { ...G.bloque, fontSize: 10, bold: true, charSpacing: 2, color: C.accent1, margin: 0, valign: 'middle', isTextBox: true, objectName: 'bloque' });
 		const chip = textoChip(c).toUpperCase();
 		const wChip = 0.36 + chip.length * 0.083;
 		s.addText(chip, { shape: pres.ShapeType.roundRect, rectRadius: 0.15, x: G.chip.derecha - wChip, y: G.chip.y, w: wChip, h: G.chip.h, fill: { color: C.accent1 }, line: { type: 'none' }, color: C.background1, fontSize: 9.5, bold: true, charSpacing: 1, align: 'center', valign: 'middle', margin: 0, objectName: 'categoria' });
 	};
 
+	let seccion = null;
 	for (const d of plan) {
 		if (d.tipo === 'portada') {
 			pres.addSection({ title: 'Portada' });
@@ -389,21 +452,33 @@ async function generarPPTX(casos, plan, miniaturas, salida) {
 			if (d.pagina === 1) pres.addSection({ title: 'Índice' });
 			const s = pres.addSlide({ masterName: 'INDICE', sectionTitle: 'Índice' });
 			s.addText(`Índice de casos${d.paginas > 1 ? ` (${d.pagina}/${d.paginas})` : ''}`, { placeholder: 'title' });
-			s.addText(`${casos.length} casos · pulsa en uno para ir a su diapositiva`, { placeholder: 'subtitulo' });
+			s.addText(subtituloIndice(casos), { placeholder: 'subtitulo' });
 			s.addText(CONFIG.grupo, { placeholder: 'meta' });
-			const cs = celdasIndice();
-			d.grupo.forEach((c, i) => {
-				const r = cs[i];
-				s.addShape(pres.ShapeType.roundRect, { ...r, rectRadius: 0.1, fill: { color: C.background2 }, line: { type: 'none' }, objectName: `indice_${c._n}` });
-				s.addText(c._n, { x: r.x + 0.2, y: r.y, w: 0.6, h: r.h, fontSize: 20, bold: true, fontFace: THEME.headFontFace, color: C.accent1, margin: 0, valign: 'middle', isTextBox: true });
-				const yt = r.y + (r.h - 0.64) / 2;
-				s.addText([{ text: c.titulo, options: { hyperlink: { slide: c._diapositiva }, bold: true, fontSize: 14, color: C.text1 } }], { x: r.x + 0.85, y: yt, w: r.w - 1.0, h: 0.38, margin: 0, valign: 'middle', isTextBox: true });
-				s.addText(c.categoria.toUpperCase(), { x: r.x + 0.85, y: yt + 0.38, w: r.w - 1.0, h: 0.26, fontSize: 10, charSpacing: 1, color: C.accent5, margin: 0, valign: 'middle', isTextBox: true });
-			});
+			for (const it of d.items) {
+				if (it.tipo === 'bloque') {
+					const k = 0.3;
+					const yk = it.y + (it.h - k) / 2;
+					s.addShape(pres.ShapeType.ellipse, { x: it.x, y: yk, w: k, h: k, fill: { color: C[it.bloque.color] }, line: { type: 'none' }, objectName: `bloque_${it.bloque.nombre}` });
+					s.addImage({ data: await pngIcono(it.bloque.icono), x: it.x + k * 0.22, y: yk + k * 0.22, w: k * 0.56, h: k * 0.56, altText: '' });
+					s.addText(
+						[
+							{ text: it.bloque.nombre, options: { bold: true, color: C.text1 } },
+							{ text: it.sigue ? '  (continúa)' : `  ·  ${nCasos(it.n)}`, options: { color: C.accent5 } },
+						],
+						{ x: it.x + k + 0.12, y: it.y, w: it.w - k - 0.12, h: it.h, fontSize: 13, margin: 0, valign: 'middle', isTextBox: true },
+					);
+					continue;
+				}
+				const c = it.caso;
+				s.addShape(pres.ShapeType.roundRect, { x: it.x, y: it.y, w: it.w, h: it.h, rectRadius: 0.08, fill: { color: C.background2 }, line: { type: 'none' }, objectName: `indice_${c._n}` });
+				s.addText(c._n, { x: it.x + 0.14, y: it.y, w: 0.45, h: it.h, fontSize: 16, bold: true, fontFace: THEME.headFontFace, color: C.accent1, margin: 0, valign: 'middle', isTextBox: true });
+				s.addText([{ text: c.titulo, options: { hyperlink: { slide: c._diapositiva }, bold: true, fontSize: 13, color: C.text1 } }], { x: it.x + 0.62, y: it.y + 0.05, w: it.w - 0.72, h: 0.24, margin: 0, valign: 'middle', isTextBox: true });
+				s.addText(c.categoria.toUpperCase(), { x: it.x + 0.62, y: it.y + 0.29, w: it.w - 0.72, h: 0.16, fontSize: 9, charSpacing: 1, color: C.accent5, margin: 0, valign: 'middle', isTextBox: true });
+			}
 		} else if (d.tipo === 'caso') {
 			const c = d.caso;
-			const seccion = `${c._n} · ${c.titulo}`;
-			pres.addSection({ title: seccion });
+			// Una sección por bloque, con sus casos y sus diapositivas de funcionalidades.
+			if (c.bloque !== seccion) pres.addSection({ title: (seccion = c.bloque) });
 			const s = pres.addSlide({ masterName: 'CASO', sectionTitle: seccion });
 			rellenarCabecera(s, c, c.subtitulo);
 			for (const t of TARJETAS)
@@ -417,7 +492,7 @@ async function generarPPTX(casos, plan, miniaturas, salida) {
 			s.addNotes([`${c.titulo}: ${c.subtitulo}`, `Autores: ${c.autores.join(', ')}`, `Herramientas de IA: ${c.herramientas_ia.join(', ')}`, c.enlace ? `Enlace: ${c.enlace}` : ''].filter(Boolean).join('\n'));
 		} else if (d.tipo === 'func') {
 			const c = d.caso;
-			const s = pres.addSlide({ masterName: 'FUNCIONALIDADES', sectionTitle: `${c._n} · ${c.titulo}` });
+			const s = pres.addSlide({ masterName: 'FUNCIONALIDADES', sectionTitle: seccion });
 			rellenarCabecera(s, c, subtituloFunc(d));
 			const conImagen = d.items.some((f) => f._recorte);
 			const cs = celdasFunc();
@@ -482,6 +557,7 @@ function generarHTML(casos, plan, miniaturas, salida) {
 		const meta = lineasMeta(caso).map(esc);
 		if (caso.enlace) meta[meta.length - 1] += `<a href="${esc(caso.enlace)}" target="_blank" rel="noopener">${esc(dominio(caso.enlace))}</a>`;
 		return `
+  <p class="a bloque" style="${caja(G.bloque)}">${esc(caso.bloque)}</p>
   <h2 class="a titulo" style="${caja(G.titulo)}">${esc(caso.titulo)}</h2>
   <p class="a subtitulo" style="${caja(G.subtitulo)}">${esc(subtitulo)}</p>
   <div class="a cabecera-derecha" style="${caja({ x: G.meta.x, y: G.chip.y, w: G.meta.w, h: G.meta.y + G.meta.h - G.chip.y })}">
@@ -505,17 +581,16 @@ function generarHTML(casos, plan, miniaturas, salida) {
 </section>`;
 
 		if (d.tipo === 'indice') {
-			const cs = celdasIndice();
+			const item = (it) =>
+				it.tipo === 'bloque'
+					? `<h3 class="a indice-bloque" style="${caja(it)}"><span class="circulo" style="background:var(--${it.bloque.color})">${icono(it.bloque.icono)}</span>${esc(it.bloque.nombre)} <small>${it.sigue ? '(continúa)' : `· ${nCasos(it.n)}`}</small></h3>`
+					: `<a class="a entrada" href="#caso-${it.caso._n}" style="${caja(it)}"><span class="entrada-num">${it.caso._n}</span><span class="entrada-texto"><strong>${esc(it.caso.titulo)}</strong><small>${esc(it.caso.categoria)}</small></span></a>`;
 			return `
 <section class="slide indice" id="indice${d.pagina > 1 ? `-${d.pagina}` : ''}" aria-label="Índice de casos">
   <h2 class="a titulo" style="${caja(G.titulo)}">Índice de casos${d.paginas > 1 ? ` (${d.pagina}/${d.paginas})` : ''}</h2>
-  <p class="a subtitulo" style="${caja(G.subtitulo)}">${casos.length} casos · pulsa en uno para ir a su diapositiva</p>
+  <p class="a subtitulo" style="${caja(G.subtitulo)}">${esc(subtituloIndice(casos))}</p>
   <div class="a cabecera-derecha" style="${caja({ x: G.meta.x, y: G.chip.y, w: G.meta.w, h: 0.9 })}"><p class="meta">${esc(CONFIG.grupo)}</p></div>
-  ${d.grupo
-		.map(
-			(caso, i) => `<a class="a entrada" href="#caso-${caso._n}" style="${caja(cs[i])}"><span class="entrada-num">${caso._n}</span><span class="entrada-texto"><strong>${esc(caso.titulo)}</strong><small>${esc(caso.categoria)}</small></span></a>`,
-		)
-		.join('\n  ')}${pieYNumero(d.num)}
+  ${d.items.map(item).join('\n  ')}${pieYNumero(d.num)}
 </section>`;
 		}
 
@@ -618,12 +693,16 @@ body{margin:0;background:var(--accent6);font-family:var(--cuerpo);color:var(--dk
 .marco{position:absolute;display:flex;align-items:center;justify-content:center}
 .marco img{max-width:100%;max-height:100%;display:block;border-radius:calc(4*var(--pt))}
 figcaption{position:absolute;font-style:italic;font-size:calc(12*var(--pt));line-height:1.2;color:var(--accent4)}
-.entrada{display:flex;align-items:center;gap:calc(14*var(--pt));padding-left:calc(14*var(--pt));background:var(--lt2);border-radius:calc(7*var(--pt));text-decoration:none;color:var(--dk1);transition:background .2s}
+.bloque{display:flex;align-items:center;font-weight:700;font-size:calc(10*var(--pt));letter-spacing:.2em;text-transform:uppercase;color:var(--accent1)}
+.indice-bloque{display:flex;align-items:center;gap:calc(8.6*var(--pt));font-size:calc(13*var(--pt));font-weight:700;color:var(--dk1)}
+.indice-bloque .circulo{position:static;flex:0 0 auto;width:calc(21.6*var(--pt))}
+.indice-bloque small{margin-left:calc(-3*var(--pt));font-size:inherit;font-weight:400;color:var(--accent5)}
+.entrada{display:flex;align-items:center;gap:calc(5*var(--pt));padding-left:calc(10*var(--pt));background:var(--lt2);border-radius:calc(6*var(--pt));text-decoration:none;color:var(--dk1);transition:background .2s}
 .entrada:hover{background:#E4E0F8}
-.entrada-num{flex:0 0 calc(30*var(--pt));font-family:var(--titulos);font-weight:700;font-size:calc(20*var(--pt));color:var(--accent1)}
-.entrada-texto{display:flex;flex-direction:column;gap:calc(2*var(--pt))}
-.entrada-texto strong{font-size:calc(14*var(--pt))}
-.entrada-texto small{font-size:calc(10*var(--pt));letter-spacing:.08em;text-transform:uppercase;color:var(--accent5)}
+.entrada-num{flex:0 0 calc(30*var(--pt));font-family:var(--titulos);font-weight:700;font-size:calc(16*var(--pt));color:var(--accent1)}
+.entrada-texto{display:flex;flex-direction:column;gap:calc(1*var(--pt));min-width:0}
+.entrada-texto strong{font-size:calc(13*var(--pt))}
+.entrada-texto small{font-size:calc(9*var(--pt));letter-spacing:.08em;text-transform:uppercase;color:var(--accent5)}
 .func .circulo svg{width:52%;height:52%}
 .func-img{position:absolute;overflow:hidden;border-radius:calc(5*var(--pt))}
 .func-img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}

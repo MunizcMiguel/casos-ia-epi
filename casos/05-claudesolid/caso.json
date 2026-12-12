@@ -2,6 +2,7 @@
   "titulo": "ClaudeSolid",
   "subtitulo": "Migración automática de planos PDF de Inventor a modelos de SolidWorks",
   "autores": ["Miguel Muñiz Calvente"],
+  "bloque": "Transferencia",
   "categoria": "Automatización",
   "herramientas_ia": ["Claude Code", "Claude Opus", "Claude Sonnet"],
   "fecha": "2026-12",

@@ -2,6 +2,7 @@
   "titulo": "Simus CalculiX",
   "subtitulo": "Migración de un modelo FEM de Abaqus a CalculiX y Code_Aster, comparada nodo a nodo",
   "autores": ["Miguel Muñiz Calvente"],
+  "bloque": "Investigación",
   "categoria": "Simulación",
   "herramientas_ia": ["Antigravity", "Claude Code"],
   "fecha": "2026-11",

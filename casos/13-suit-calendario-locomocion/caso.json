@@ -2,6 +2,7 @@
   "titulo": "Calendario y locomoción",
   "subtitulo": "Bloque docente de Suit Uniovi: horario oficial del SIES y kilometraje intercampus",
   "autores": ["Miguel Muñiz Calvente"],
+  "bloque": "Gestión",
   "categoria": "Suit Uniovi",
   "herramientas_ia": ["Antigravity", "Claude Code"],
   "fecha": "2026-10",

@@ -71,6 +71,7 @@ Después pregunta al profesor, en un solo mensaje, lo que no hayas podido averig
 2. **Cómo se hacía antes** y qué ha mejorado, con alguna cifra si la tiene: tiempo ahorrado, errores evitados, personas que lo usan.
 3. Si hay un **enlace público** (web, repositorio, artículo) o se deja vacío.
 4. Si hay algo del proyecto que **no debe** salir (datos de clientes, resultados sin publicar, propuestas en curso).
+5. En qué **bloque** del catálogo va (apartado 4), si no está claro: por ejemplo, si se hizo para una empresa (Transferencia) o para el grupo de investigación.
 
 ## 3. Crea la carpeta del caso
 
@@ -98,6 +99,7 @@ Plantilla:
   "titulo": "Nombre del proyecto",
   "subtitulo": "Qué es, en una frase",
   "autores": ["Nombre Apellido Apellido"],
+  "bloque": "Docencia",
   "categoria": "Plataforma",
   "herramientas_ia": ["Claude Code"],
   "fecha": "2026-11",
@@ -128,7 +130,8 @@ Plantilla:
 | `titulo` | sí | 32 caracteres | Nombre del proyecto o de la herramienta. |
 | `subtitulo` | sí | 85 | Qué es, en una frase, sin punto final. |
 | `autores` | sí | 50 en total | Nombres completos, tal como los quiera el profesor. Si no caben, abrevia («A. García López»). |
-| `categoria` | sí | 14 | Una de estas si encaja: `Herramienta`, `Plataforma`, `Web`, `Documentación`, `Automatización`, `Simulación`, `Investigación`, `Asistente IA`, `Docencia`, `Gestión`. Si no, otra igual de corta. |
+| `bloque` | sí | uno de la lista | Para qué sirve el proyecto, escrito exactamente así: `Docencia`, `Investigación`, `Transferencia`, `Solicitudes y convocatorias`, `Gestión` u `Otras`. Ver la tabla de abajo. |
+| `categoria` | sí | 14 | Qué tipo de cosa es: `Herramienta`, `Plataforma`, `Web`, `Documentación`, `Automatización`, `Simulación`, `Base de datos` o `Asistente IA`. Si no encaja ninguna, otra igual de corta, pero que no repita el bloque. |
 | `herramientas_ia` | sí | 50 en total | Herramientas de IA con las que se construyó: `Claude Code`, `Codex`, `Antigravity`, `Cursor`, `ChatGPT`… Solo las principales. |
 | `fecha` | sí | `AAAA-MM` | Mes del desarrollo principal. |
 | `enlace` | no | URL | Dirección pública completa (`https://…`) o `""`. Nunca direcciones internas, IP ni `localhost`. Si es larga, en la diapositiva se ve solo el dominio (`github.com/…`), pero el enlace lleva a la dirección completa. |
@@ -139,6 +142,19 @@ Plantilla:
 | `medio.pie` | sí | 110 | Qué se ve en la imagen, sin punto final. |
 | `medio.portada` | no | `.png`, `.jpg` | Captura fija que se usa como miniatura **sobre el fondo oscuro** de la portada del catálogo: elige una pantalla clara y con contraste. Si falta, se usa el primer fotograma del GIF. |
 | `funcionalidades` | no | 3, 6, 9 o 12 | Ver más abajo. |
+
+El **bloque** se elige por la finalidad del proyecto, no por la tecnología (una web puede ir en cualquier bloque). Cada caso va en uno solo:
+
+| Bloque | Qué va en él | Ejemplos del catálogo |
+|---|---|---|
+| `Docencia` | Asignaturas, materiales, evaluación, estudiantes | DOCENT-IA, Convalidaciones Erasmus Web |
+| `Investigación` | Cálculo, datos y difusión de un grupo de investigación | FatigueMaster, Simus CalculiX, Web DyMaSt |
+| `Transferencia` | Trabajos para una empresa o una institución externa, cátedras | Cintas IMASA, ClaudeSolid, EnergIA Xixón |
+| `Solicitudes y convocatorias` | La IA redacta o rellena documentos para una convocatoria: proyectos, evaluaciones, currículum | Solicitudes KA220, Solicitud DOCENTIA, CVN automático |
+| `Gestión` | Trámites, horarios, economía, gestión de la universidad | Gestión económica Uniovi y FUO |
+| `Otras` | Lo que no encaja en ningún otro | GanaderIA |
+
+Si dudas entre dos, pregúntale al profesor.
 
 Cómo escribir las frases:
 

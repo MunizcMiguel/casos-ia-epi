@@ -2,6 +2,7 @@
   "titulo": "Web AECAME",
   "subtitulo": "Web y catálogo colaborativo de equipos de ensayo mecánico, con acceso para socios",
   "autores": ["Miguel Muñiz Calvente"],
+  "bloque": "Investigación",
   "categoria": "Web",
   "herramientas_ia": ["Claude Code"],
   "fecha": "2026-12",
