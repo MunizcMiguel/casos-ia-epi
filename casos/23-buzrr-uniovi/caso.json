@@ -1,0 +1,68 @@
+{
+  "titulo": "BuzrrUNIOVI",
+  "subtitulo": "Cuestionarios en clase sin suscripciones, con fórmulas, simuladores y datos propios",
+  "autores": [
+    "Miguel Muñiz Calvente"
+  ],
+  "bloque": "Docencia",
+  "categoria": "Plataforma",
+  "herramientas_ia": [
+    "Claude Code",
+    "Claude"
+  ],
+  "fecha": "2026-12",
+  "enlace": "",
+  "problema": [
+    "Los cuestionarios en clase dependían de plataformas de pago como Kahoot o Quizizz.",
+    "Preguntas y notas quedaban fuera; fórmulas y simuladores había que rehacerlos."
+  ],
+  "contexto": [
+    "Buzrr: alternativa libre (AGPL) a Kahoot y QuizUp, ampliada en un fork propio.",
+    "Preguntas de Resistencia de Materiales (DOCENT-IA) y de Soldadura, en Markdown."
+  ],
+  "resultado": [
+    "Fork con fórmulas LaTeX, retroalimentación por pregunta y simuladores HTML aislados.",
+    "Importador de un clic: 24 cuestionarios y 340 preguntas de dos asignaturas, listos.",
+    "En servidor propio y sin cuotas: las partidas quedan en nuestra base de datos."
+  ],
+  "medio": {
+    "archivo": "media/demo.gif",
+    "pie": "Importador de cuestionarios .md, pregunta con LaTeX y retroalimentación, y simulador dentro de la pregunta"
+  },
+  "funcionalidades": [
+    {
+      "nombre": "Sin suscripciones",
+      "descripcion": "Libre y en servidor propio: salas en directo, duelos e informes, sin cuotas ni límites",
+      "icono": "piggy-bank"
+    },
+    {
+      "nombre": "Importar desde Markdown",
+      "descripcion": "Un cuestionario .md pasa a Buzrr en un clic, con su imagen o simulador",
+      "icono": "file-down",
+      "imagen": "media/func_importar.jpg"
+    },
+    {
+      "nombre": "Fórmulas en LaTeX",
+      "descripcion": "Enunciados y opciones con fórmulas, dibujadas con KaTeX",
+      "icono": "sigma",
+      "imagen": "media/func_latex.jpg"
+    },
+    {
+      "nombre": "Retroalimentación",
+      "descripcion": "Al revelar la respuesta, el porqué de la correcta, también con fórmulas",
+      "icono": "lightbulb",
+      "imagen": "media/func_retro.jpg"
+    },
+    {
+      "nombre": "Simuladores interactivos",
+      "descripcion": "Los simuladores HTML de las píldoras, dentro de la pregunta y en un marco aislado",
+      "icono": "flask-conical",
+      "imagen": "media/func_simulador.jpg"
+    },
+    {
+      "nombre": "Resultados propios",
+      "descripcion": "Cada partida queda en nuestra base de datos, con informe PDF por alumno y pregunta",
+      "icono": "chart-column"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "titulo": "Paso: pizarra paso a paso",
+  "subtitulo": "Pizarra libre en la que el agente dibuja la clase paso a paso, con voz y vídeo",
+  "autores": [
+    "Miguel Muñiz Calvente"
+  ],
+  "bloque": "Docencia",
+  "categoria": "Plataforma",
+  "herramientas_ia": [
+    "Claude Code",
+    "MCP de Paso",
+    "Piper",
+    "HeyGen"
+  ],
+  "fecha": "2026-12",
+  "enlace": "",
+  "problema": [
+    "El círculo de Mohr se entiende paso a paso; una diapositiva lo da todo de golpe.",
+    "Preparar cada tema así, con la imagen de la Universidad y en vídeo, lleva horas."
+  ],
+  "contexto": [
+    "Paso: pizarra libre (licencia MIT) de un compañero, en la que dibujan agentes de IA.",
+    "Ampliada en un fork como propuesta de contribución, con las píldoras de DOCENT-IA."
+  ],
+  "resultado": [
+    "Plantilla de la Universidad con tipos de paso que el agente rellena y Paso superpone.",
+    "15 temas de Resistencia de Materiales: 70 escenas y 675 pasos desde las píldoras.",
+    "Narración con voz local, exportación a MP4 y pruebas con el avatar del profesor."
+  ],
+  "medio": {
+    "archivo": "media/demo.gif",
+    "portada": "media/portada.png",
+    "pie": "Editor de Paso, guion por pasos, narración y el tricírculo de Mohr paso a paso con la plantilla"
+  },
+  "funcionalidades": [
+    {
+      "nombre": "Plantilla de la Universidad",
+      "descripcion": "Cabecera y pie con asignatura, titulación y paso, en clase, PDF y PowerPoint",
+      "icono": "layout-template",
+      "imagen": "media/func_plantilla.jpg"
+    },
+    {
+      "nombre": "Tipos de paso con zonas",
+      "descripcion": "Portada, figura con fórmulas o resumen: marcos con nombre que el agente rellena",
+      "icono": "layout-dashboard",
+      "imagen": "media/func_zonas.jpg"
+    },
+    {
+      "nombre": "El agente dibuja",
+      "descripcion": "Lee la plantilla y dibuja cada paso en sus zonas con las herramientas MCP de Paso",
+      "icono": "bot"
+    },
+    {
+      "nombre": "15 temas desde las píldoras",
+      "descripcion": "Varios agentes escriben las explicaciones; un kit las construye y revisa los solapes",
+      "icono": "layers",
+      "imagen": "media/func_temas.jpg"
+    },
+    {
+      "nombre": "Narración con voz local",
+      "descripcion": "Guion por paso con énfasis y pausas, voz Piper sin conexión y avance automático",
+      "icono": "audio-lines",
+      "imagen": "media/func_narracion.jpg"
+    },
+    {
+      "nombre": "Vídeo con avatar",
+      "descripcion": "Exporta el tema a MP4 con la voz; el avatar del profesor puede ir en una esquina",
+      "icono": "video",
+      "imagen": "media/func_avatar.jpg"
+    }
+  ]
+}
