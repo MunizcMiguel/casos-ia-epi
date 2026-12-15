@@ -1,0 +1,67 @@
+{
+  "titulo": "Intranet EPMAN",
+  "subtitulo": "Intranet del grupo EPMAN: laboratorio de fabricación aditiva, TFE y tesis, docencia",
+  "autores": [
+    "David Blanco"
+  ],
+  "bloque": "Investigación",
+  "categoria": "Plataforma",
+  "herramientas_ia": [
+    "Claude Code"
+  ],
+  "fecha": "2026-10",
+  "problema": [
+    "Las piezas del AMLab se pedían en persona, por correo, en USB o por Campus Virtual.",
+    "No se sabía cuándo estaría cada pieza, en qué orden iba ni cuánto había pendiente."
+  ],
+  "contexto": [
+    "Grupo EPMAN (Universidad de Oviedo): personal, alumnos de TFE y de asignaturas.",
+    "Desarrollada por un profesor que no programa, con Claude como equipo de desarrollo."
+  ],
+  "resultado": [
+    "AMLab: solicitud, aprobación, calendario de 7 impresoras y seguimiento pieza a pieza.",
+    "Theses (TFE y tesis con tablero y actas), Docencia (carga y horarios) e Inventario.",
+    "En producción desde el 12/11/2026, con 679 pruebas automáticas y más de 60 cambios."
+  ],
+  "medio": {
+    "archivo": "media/demo.gif",
+    "pie": "Inicio, calendario y seguimiento de AMLab y tablero de un TFM, con personas y datos ficticios"
+  },
+  "funcionalidades": [
+    {
+      "nombre": "Solicitud de piezas",
+      "descripcion": "STL, 3MF o G-code con visor 3D; una bandeja ya laminada va como un solo trabajo",
+      "icono": "upload",
+      "imagen": "media/func_solicitud.jpg"
+    },
+    {
+      "nombre": "Aprobación y cola común",
+      "descripcion": "Se aprueba la solicitud de una vez o se piden cambios con imágenes, por chat",
+      "icono": "circle-check",
+      "imagen": "media/func_aprobacion.jpg"
+    },
+    {
+      "nombre": "Calendario de equipos",
+      "descripcion": "Impresoras, estufa y horno por líneas; se arrastra para mover o cambiar de máquina",
+      "icono": "calendar-days",
+      "imagen": "media/func_calendario.jpg"
+    },
+    {
+      "nombre": "Seguimiento del laboratorio",
+      "descripcion": "Dónde está cada pieza, qué lleva días esperando y la carga de cada responsable",
+      "icono": "chart-bar",
+      "imagen": "media/func_seguimiento.jpg"
+    },
+    {
+      "nombre": "Theses: tablero del trabajo",
+      "descripcion": "Tareas por hacer, en curso, en revisión y hechas hasta la próxima reunión",
+      "icono": "graduation-cap",
+      "imagen": "media/func_theses.jpg"
+    },
+    {
+      "nombre": "Docencia e Inventario",
+      "descripcion": "Carga docente del área, horarios leídos de los PDF de la escuela y existencias",
+      "icono": "boxes"
+    }
+  ]
+}
