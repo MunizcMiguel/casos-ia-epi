@@ -148,7 +148,7 @@ El **bloque** se elige por la finalidad del proyecto, no por la tecnología (una
 |---|---|---|
 | `Docencia` | Asignaturas, materiales, evaluación, estudiantes | DOCENT-IA, Convalidaciones Erasmus Web |
 | `Investigación` | Cálculo, datos y difusión de un grupo de investigación | FatigueMaster, Simus CalculiX, Web DyMaSt |
-| `Transferencia` | Trabajos para una empresa o una institución externa, cátedras | Cintas IMASA, ClaudeSolid, EnergIA Xixón |
+| `Transferencia` | Trabajos para una empresa o una institución externa, cátedras | cintIA, ClaudeSolid, EnergIA Xixón |
 | `Solicitudes y convocatorias` | La IA redacta o rellena documentos para una convocatoria: proyectos, evaluaciones, currículum | Solicitudes KA220, Solicitud DOCENTIA, CVN automático |
 | `Gestión` | Trámites, horarios, economía, gestión de la universidad | Gestión económica Uniovi y FUO |
 | `Otras` | Lo que no encaja en ningún otro | GanaderIA |
