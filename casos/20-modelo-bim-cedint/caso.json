@@ -1,0 +1,33 @@
+{
+  "titulo": "Modelo BIM CeDInt",
+  "subtitulo": "Borrador BIM en Revit de un edificio existente a partir de sus planos DWG y PDF",
+  "autores": [
+    "Antonio Bello - UNIOVI",
+    "Joaquín Ordieres - UPM"
+  ],
+  "bloque": "Investigación",
+  "categoria": "Modelo BIM",
+  "herramientas_ia": [
+    "Claude",
+    "Revit MCP",
+    "AutoCAD MCP"
+  ],
+  "fecha": "2026-12",
+  "problema": [
+    "Un edificio existente solo está en planos DWG y PDF: no hay modelo BIM que consultar.",
+    "Modelarlo a mano en Revit lleva meses; así se ha hecho en varios TFG y TFM."
+  ],
+  "contexto": [
+    "Primer paso del gemelo digital de un edificio universitario en un proyecto europeo.",
+    "Planos por planta, estructura, secciones e IFC con cotas que no siempre coinciden."
+  ],
+  "resultado": [
+    "Borrador con 719 muros, 132 puertas, 249 pilares, 115 habitaciones y 5 escaleras.",
+    "Scripts de Dynamo que leen los DWG y crean plantas, fachadas, escaleras y planos.",
+    "8 planos A2 a 1:200 generados desde el modelo para cotejarlo con el original."
+  ],
+  "medio": {
+    "archivo": "media/demo.gif",
+    "pie": "Vista 3D del modelo, planta de partida, elementos extraídos y planos generados, con poco detalle"
+  }
+}
