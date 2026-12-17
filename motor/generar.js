@@ -56,7 +56,13 @@ const FORMATOS_MEDIO = ['.gif', '.png', '.jpg', '.jpeg'];
 // Tamaño recomendado de cada medio (MB): por encima, el HTML pesa demasiado para abrirlo en el móvil.
 const MAX_MB = { '.gif': 3, '.png': 1.5, '.jpg': 1.5, '.jpeg': 1.5 };
 const CAMPOS = ['titulo', 'subtitulo', 'autores', 'bloque', 'categoria', 'herramientas_ia', 'fecha', 'enlace', 'problema', 'contexto', 'resultado', 'medio', 'funcionalidades'];
-const CAMPOS_MEDIO = ['archivo', 'pie', 'portada'];
+const CAMPOS_MEDIO = ['archivo', 'pie', 'portada', 'videos'];
+// Vídeos opcionales del panel de imágenes: en la web, una pestaña por vídeo; en el PowerPoint, uno junto a otro.
+const CAMPOS_VIDEO = ['archivo', 'titulo', 'pie', 'portada'];
+const FORMATOS_VIDEO = ['.mp4'];
+const MAX_VIDEOS = 2;
+const MAX_MB_VIDEO = 3;
+const MAX_TITULO_VIDEO = 14;
 const CAMPOS_FUNC = ['nombre', 'descripcion', 'icono', 'imagen'];
 // Bloques del catálogo (config.json), en el orden en que salen. Cada caso va en uno; el color se reparte por turnos.
 const BLOQUES = CONFIG.bloques.map((b, i) => ({ ...b, color: ['accent1', 'accent2', 'accent3'][i % 3] }));
@@ -219,7 +225,7 @@ async function recorte(archivo, proporcion, ancho = 720) {
 		.toBuffer();
 	return `image/jpeg;base64,${buf.toString('base64')}`;
 }
-const mime = (f) => ({ '.gif': 'image/gif', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg' })[path.extname(f).toLowerCase()];
+const mime = (f) => ({ '.gif': 'image/gif', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.mp4': 'video/mp4' })[path.extname(f).toLowerCase()];
 
 // ───────────────────────── Carga y validación de las fichas ─────────────────────────
 // solo: lista opcional de carpetas concretas (admite carpetas que empiezan por "_", que normalmente se ignoran).
@@ -288,6 +294,28 @@ function cargarCasos(solo) {
 				c._portada = path.join(DIR_CASOS, carpeta, c.medio.portada);
 				if (!fs.existsSync(c._portada)) e(`no existe el archivo ${c.medio.portada}`);
 				else if (!FORMATOS_MEDIO.includes(path.extname(c._portada).toLowerCase())) e(`formato no admitido en ${c.medio.portada} (usa ${FORMATOS_MEDIO.join(', ')})`);
+			}
+			if (c.medio.videos !== undefined) {
+				if (!Array.isArray(c.medio.videos) || !c.medio.videos.length || c.medio.videos.length > MAX_VIDEOS) e(`"medio.videos" debe ser una lista de 1 a ${MAX_VIDEOS} vídeos (o no aparecer)`);
+				else
+					c.medio.videos.forEach((v, i) => {
+						const q = `"medio.videos" ${i + 1}`;
+						desconocidos(v, CAMPOS_VIDEO, ` en ${q}`);
+						for (const k of ['archivo', 'titulo', 'pie', 'portada']) if (!v[k]) e(`${q}: falta "${k}"`);
+						if (v.titulo) largo(v.titulo, MAX_TITULO_VIDEO, `${q}: "titulo"`, e);
+						if (v.pie) largo(v.pie, LIMITES.pie, `${q}: "pie"`, e);
+						if (v.archivo) {
+							v._archivo = path.join(DIR_CASOS, carpeta, v.archivo);
+							if (!fs.existsSync(v._archivo)) e(`no existe el archivo ${v.archivo}`);
+							else if (!FORMATOS_VIDEO.includes(path.extname(v._archivo).toLowerCase())) e(`formato no admitido en ${v.archivo} (usa ${FORMATOS_VIDEO.join(', ')})`);
+							else if (fs.statSync(v._archivo).size > MAX_MB_VIDEO * 1e6) e(`${v.archivo} pesa más de ${MAX_MB_VIDEO} MB: redúcelo (por ejemplo, a 960 px de ancho)`);
+						}
+						if (v.portada) {
+							v._portada = path.join(DIR_CASOS, carpeta, v.portada);
+							if (!fs.existsSync(v._portada)) e(`no existe el archivo ${v.portada}`);
+							else if (!FORMATOS_MEDIO.includes(path.extname(v._portada).toLowerCase())) e(`formato no admitido en ${v.portada} (usa ${FORMATOS_MEDIO.join(', ')})`);
+						}
+					});
 			}
 		}
 		if (c.funcionalidades !== undefined) {
@@ -505,9 +533,24 @@ async function generarPPTX(casos, plan, miniaturas, salida) {
 					c[t.clave].map((b, i, a) => ({ text: b, options: { bullet: { indent: 14 }, paraSpaceAfter: 3, breakLine: i < a.length - 1 } })),
 					{ placeholder: t.clave },
 				);
-			s.addText(c.medio.pie, { placeholder: 'pie' });
-			const r = encajar(await dimensiones(c._medio), mm);
-			s.addImage({ path: c._medio, ...r, altText: c.medio.pie, objectName: 'imagen_resultado' });
+			const videos = c.medio.videos || [];
+			if (!videos.length) {
+				s.addText(c.medio.pie, { placeholder: 'pie' });
+				const r = encajar(await dimensiones(c._medio), mm);
+				s.addImage({ path: c._medio, ...r, altText: c.medio.pie, objectName: 'imagen_resultado' });
+			} else {
+				// Los vídeos, uno junto a otro, con su título encima; se reproducen al pulsarlos.
+				s.addText(videos.map((v) => `${v.titulo}: ${v.pie}`).join(' · '), { placeholder: 'pie' });
+				const gap = 0.2;
+				const w = (mm.w - gap * (videos.length - 1)) / videos.length;
+				for (const [i, v] of videos.entries()) {
+					const caja = { x: mm.x + i * (w + gap), y: mm.y + 0.4, w, h: mm.h - 0.4 };
+					const r = encajar(await dimensiones(v._portada), caja);
+					s.addText(v.titulo, { x: r.x, y: r.y - 0.36, w: r.w, h: 0.3, fontSize: 12, bold: true, color: C.background1, margin: 0, valign: 'bottom', isTextBox: true, objectName: `titulo_video_${i + 1}` });
+					const portada = `image/${path.extname(v._portada).slice(1).replace('jpg', 'jpeg')};base64,${fs.readFileSync(v._portada).toString('base64')}`;
+					s.addMedia({ type: 'video', path: v._archivo, cover: portada, ...r, objectName: `video_${i + 1}` });
+				}
+			}
 			s.addNotes([`${c.titulo}: ${c.subtitulo}`, `Autores: ${c.autores.join(', ')}`, `Herramientas de IA: ${c.herramientas_ia.join(', ')}`, ...enlaces(c).map((k) => `Enlace (${k.texto}): ${k.url}`)].filter(Boolean).join('\n'));
 		} else if (d.tipo === 'func') {
 			const c = d.caso;
@@ -569,6 +612,17 @@ function generarHTML(casos, plan, miniaturas, salida) {
 	const icono = (n) => svgIcono(n).replace('<svg ', '<svg aria-hidden="true" ');
 	const circuloEn = (base, k, color, ic) => `<div class="circulo" style="left:${pct(k.x, base.w)};top:${pct(k.y, base.h)};width:${pct(k.d, base.w)};background:var(--${color})">${icono(ic)}</div>`;
 	const enCaja = (base, g) => `left:${pct(g.x, base.w)};top:${pct(g.y, base.h)};width:${pct(g.w, base.w)};height:${pct(g.h, base.h)}`;
+	// Panel de imágenes con vídeos: una pestaña por vídeo y otra para las imágenes; empieza por el primer vídeo.
+	const pestanas = (videos) =>
+		!videos
+			? ''
+			: `<div class="pestanas" role="tablist">${[...videos.map((v) => v.titulo), 'Imágenes'].map((t, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-vista="${i}">${esc(t)}</button>`).join('')}</div>\n    `;
+	const vistas = (caso) => {
+		const img = `<img src="${src(caso._medio)}" alt="${esc(caso.medio.pie)}" loading="lazy"`;
+		if (!caso.medio.videos) return `${img}>`;
+		const vids = caso.medio.videos.map((v, i) => `<video class="vista" data-pie="${esc(v.pie)}" src="${src(v._archivo)}" poster="${src(v._portada)}" muted loop playsinline preload="metadata" aria-label="${esc(v.titulo)}: ${esc(v.pie)}"${i ? ' hidden' : ''}></video>`);
+		return [...vids, `${img} class="vista" data-pie="${esc(caso.medio.pie)}" hidden>`].join('');
+	};
 	const pieYNumero = (num) => `
   <p class="a pie" style="${caja(G.pie)}">${esc(CONFIG.pie)}</p>
   <p class="a num" style="${caja(G.num)}">${num}</p>`;
@@ -633,8 +687,8 @@ function generarHTML(casos, plan, miniaturas, salida) {
   <figure class="a medio" style="${caja(m)}">
     ${circuloEn(m, T.circulo, MEDIO.color, MEDIO.icono)}
     <h3 class="etiqueta" style="left:${pct(T.etiqueta.x, m.w)};top:${pct(T.etiqueta.y, m.h)};height:${pct(T.etiqueta.h, m.h)};right:4%">${MEDIO.etiqueta}</h3>
-    <div class="marco" style="${caja(mm, m)}"><img src="${src(caso._medio)}" alt="${esc(caso.medio.pie)}" loading="lazy"></div>
-    <figcaption style="${caja(mm.pie, m)}">${esc(caso.medio.pie)}</figcaption>
+    ${pestanas(caso.medio.videos)}<div class="marco" style="${caja(mm, m)}">${vistas(caso)}</div>
+    <figcaption style="${caja(mm.pie, m)}">${esc((caso.medio.videos || [caso.medio])[0].pie)}</figcaption>
   </figure>${pieYNumero(d.num)}
 </section>`;
 		}
@@ -710,7 +764,11 @@ body{margin:0;background:var(--accent6);font-family:var(--cuerpo);color:var(--dk
 .medio{background:var(--dk1);border-radius:calc(9*var(--pt))}
 .medio .etiqueta{color:var(--lt1)}
 .marco{position:absolute;display:flex;align-items:center;justify-content:center}
-.marco img{max-width:100%;max-height:100%;display:block;border-radius:calc(4*var(--pt))}
+.marco img,.marco video{max-width:100%;max-height:100%;display:block;border-radius:calc(4*var(--pt))}
+.marco [hidden]{display:none}
+.pestanas{position:absolute;right:4%;top:${pct(T.etiqueta.y, G.medio.h)};height:${pct(T.etiqueta.h + 0.06, G.medio.h)};display:flex;gap:calc(5*var(--pt))}
+.pestanas button{font:inherit;font-size:calc(10.5*var(--pt));font-weight:700;padding:0 calc(9*var(--pt));border:0;border-radius:999px;background:rgba(255,255,255,.12);color:var(--accent4);cursor:pointer}
+.pestanas button[aria-selected=true]{background:var(--accent1);color:var(--lt1)}
 figcaption{position:absolute;font-style:italic;font-size:calc(12*var(--pt));line-height:1.2;color:var(--accent4)}
 .bloque{display:flex;align-items:center;font-weight:700;font-size:calc(10*var(--pt));letter-spacing:.2em;text-transform:uppercase;color:var(--accent1)}
 .indice-bloque{display:flex;align-items:center;gap:calc(8.6*var(--pt));font-size:calc(13*var(--pt));font-weight:700;color:var(--dk1)}
@@ -821,14 +879,29 @@ ${secciones.join('\n')}
     const src = img.getAttribute('src');
     if (/^data:image\\/gif|\\.gif$/i.test(src)) { img.removeAttribute('src'); img.setAttribute('src', src); }
   });
+  // Vídeos del panel de imágenes: solo suena (en silencio) el de la pestaña elegida y de la diapositiva visible.
+  const reproducir = (s) => s.querySelectorAll('.marco video').forEach((v) => { if (!v.hidden) { v.currentTime = 0; v.play().catch(() => {}); } });
+  document.querySelectorAll('.pestanas').forEach((p) => p.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const fig = p.closest('figure');
+    const vistas = [...fig.querySelectorAll('.vista')];
+    p.querySelectorAll('button').forEach((x) => x.setAttribute('aria-selected', x === b));
+    vistas.forEach((v, k) => { v.hidden = k !== Number(b.dataset.vista); if (v.tagName === 'VIDEO' && v.hidden) v.pause(); });
+    const vista = vistas[Number(b.dataset.vista)];
+    fig.querySelector('figcaption').textContent = vista.dataset.pie;
+    if (vista.tagName === 'VIDEO') { vista.currentTime = 0; vista.play().catch(() => {}); }
+    else { const src = vista.getAttribute('src'); vista.removeAttribute('src'); vista.setAttribute('src', src); }
+  }));
   function mostrar(i, guardar = true) {
     i = Math.max(0, Math.min(slides.length - 1, i));
     if (i === actual) return;
-    if (actual >= 0) slides[actual].classList.remove('activa');
+    if (actual >= 0) { slides[actual].classList.remove('activa'); slides[actual].querySelectorAll('video').forEach((v) => v.pause()); }
     actual = i;
     const s = slides[i];
     s.classList.add('activa');
     reiniciarGif(s);
+    reproducir(s);
     $('contador').textContent = (i + 1) + ' / ' + slides.length;
     $('anterior').disabled = i === 0;
     $('siguiente').disabled = i === slides.length - 1;

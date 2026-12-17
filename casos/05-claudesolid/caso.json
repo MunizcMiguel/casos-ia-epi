@@ -23,7 +23,11 @@
   "medio": {
     "archivo": "media/demo.gif",
     "pie": "Ensamblaje general real, web de seguimiento de planos y pieza de ejemplo creada por código en SolidWorks",
-    "portada": "media/portada.png"
+    "portada": "media/portada.png",
+    "videos": [
+      { "archivo": "media/video_montaje_30s.mp4", "titulo": "Montaje", "pie": "Subconjuntos y ensamblaje general construidos por código en SolidWorks, acelerado", "portada": "media/video_montaje_30s_portada.jpg" },
+      { "archivo": "media/video_movimientos_10s.mp4", "titulo": "Movimientos", "pie": "Versión móvil del montaje: los cinco movimientos de la máquina, acelerado", "portada": "media/video_movimientos_10s_portada.jpg" }
+    ]
   },
   "funcionalidades": [
     { "nombre": "Lectura de planos PDF", "descripcion": "Saca cajetín, listas de materiales, cotas y trazos vectoriales de cada plano.", "icono": "file-text" },

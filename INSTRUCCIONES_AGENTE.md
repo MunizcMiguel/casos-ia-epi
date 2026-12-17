@@ -140,6 +140,7 @@ Plantilla:
 | `medio.archivo` | sí | `.gif`, `.png`, `.jpg` | El GIF o la captura principal (apartado 5). |
 | `medio.pie` | sí | 110 | Qué se ve en la imagen, sin punto final. |
 | `medio.portada` | no | `.png`, `.jpg` | Captura fija que se usa como miniatura **sobre el fondo oscuro** de la portada del catálogo: elige una pantalla clara y con contraste. Si falta, se usa el primer fotograma del GIF. |
+| `medio.videos` | no | 1 o 2 | Vídeos cortos (`.mp4`, menos de 3 MB, mejor a 960 px de ancho y sin sonido), cada uno con `archivo`, `titulo` (máx. 14 caracteres, es el texto de su pestaña), `pie` y `portada` (un fotograma en `.jpg` o `.png`). En la web salen como pestañas del panel de imágenes y el primero se reproduce solo; en el PowerPoint, uno junto a otro. |
 | `funcionalidades` | no | 3, 6, 9 o 12 | Ver más abajo. |
 
 El **bloque** se elige por la finalidad del proyecto, no por la tecnología (una web puede ir en cualquier bloque). Cada caso va en uno solo:
