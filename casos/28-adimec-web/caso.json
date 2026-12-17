@@ -1,0 +1,36 @@
+{
+  "titulo": "ADIMEC web",
+  "subtitulo": "Asistente de diseño mecánico de 2001 convertido en web a partir de su ejecutable",
+  "autores": ["Eduardo Rodríguez"],
+  "bloque": "Docencia",
+  "categoria": "Web",
+  "herramientas_ia": ["Claude"],
+  "fecha": "2026-12",
+  "enlace": "",
+  "problema": [
+    "ADIMEC, asistente de diseño mecánico de 2001, ya no se instala en Windows actual.",
+    "Solo quedaba el ejecutable: no se conservaba el código fuente en Visual Basic 6."
+  ],
+  "contexto": [
+    "Programa docente del Área de Ingeniería Mecánica de la Universidad de Oviedo.",
+    "Cálculo de árboles, rodamientos y fatiga según la norma F.E.M. 1.001."
+  ],
+  "resultado": [
+    "Web con los menús del original y sus 20 bases: 149 tablas y 5644 registros.",
+    "Recupera 9 bases en Access 1.x y las fórmulas guardadas como imágenes en la ayuda.",
+    "Rodamientos y fatiga F.E.M. reproducen los ejemplos de la ayuda y de la norma."
+  ],
+  "medio": {
+    "archivo": "media/demo.gif",
+    "pie": "Árbol con cargas de ejemplo, búsqueda de rodamientos, fatiga F.E.M., bases de datos y atlas de mecanismos",
+    "portada": "media/portada.png"
+  },
+  "funcionalidades": [
+    { "nombre": "Cargas en el árbol", "descripcion": "Reacciones en los apoyos y diagramas de flector y torsor de un árbol biapoyado", "icono": "ruler", "imagen": "media/func_arbol.png" },
+    { "nombre": "Selección de rodamientos", "descripcion": "Búsqueda por cargas, vida y diámetro entre 551 rodamientos de 6 tipos", "icono": "circle-dot", "imagen": "media/func_rodamientos.png" },
+    { "nombre": "Fatiga F.E.M. 1.001", "descripcion": "Tensión admisible con los factores Ks, Kd, Ku y Kc y la curva de Wöhler", "icono": "activity", "imagen": "media/func_fem.png" },
+    { "nombre": "Velocidades críticas", "descripcion": "Fórmulas de Dunkerley y Rayleigh recuperadas de la ayuda original", "icono": "gauge", "imagen": "media/func_criticas.png" },
+    { "nombre": "Bases de datos", "descripcion": "Motores, reductores, acoplamientos, materiales, retenes, cables y frenos", "icono": "database", "imagen": "media/func_motores.png" },
+    { "nombre": "Atlas de mecanismos", "descripcion": "Láminas del original: elevación, traslación, ejes, engranajes y rodamientos", "icono": "book-open", "imagen": "media/func_atlas.png" }
+  ]
+}

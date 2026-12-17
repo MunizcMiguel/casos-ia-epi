@@ -1,0 +1,69 @@
+{
+  "titulo": "D3drico",
+  "subtitulo": "Construcciones diédricas animadas paso a paso, en 3D y en proyecciones, para el aula",
+  "autores": [
+    "Fernando Peña Cambón"
+  ],
+  "bloque": "Docencia",
+  "categoria": "Herramienta",
+  "herramientas_ia": [
+    "Claude"
+  ],
+  "fecha": "2026-12",
+  "enlace": "",
+  "problema": [
+    "El diédrico se enseña en estático y al alumnado le cuesta el razonamiento espacial.",
+    "Los pasos se ven solo en plano, en diapositivas o dibujados a mano en la pizarra."
+  ],
+  "contexto": [
+    "Conceptos fundamentales de diédrico en Expresión Gráfica, 1.º de Ingeniería (EPI).",
+    "Debía funcionar en Moodle sin software de terceros ni conexión a internet."
+  ],
+  "resultado": [
+    "Sirve al profesorado para preparar materiales y al alumnado como apoyo para estudiar.",
+    "35 ejemplos en 9 categorías y órdenes de texto sencillas para crear o editar figuras.",
+    "21 ejemplos paso a paso con su explicación; en desarrollo, con más casos en camino."
+  ],
+  "medio": {
+    "archivo": "media/demo.gif",
+    "pie": "Recorrido: intersección recta-plano, abatimiento, circunferencia, visibilidad, despliegue y cambio de plano",
+    "portada": "media/portada.png"
+  },
+  "funcionalidades": [
+    {
+      "nombre": "Espacio y proyecciones",
+      "descripcion": "Visualizador 3D y sus proyecciones (alzado, planta y perfil), en directo o con LT",
+      "icono": "box",
+      "imagen": "media/func_vistas.png"
+    },
+    {
+      "nombre": "Construcción paso a paso",
+      "descripcion": "Deslizador y animación que muestran cada paso con su explicación al pie",
+      "icono": "list-ordered",
+      "imagen": "media/func_pasos.png"
+    },
+    {
+      "nombre": "Órdenes de texto",
+      "descripcion": "Órdenes sencillas (punto, recta, plano, abatimiento…) para crear y modificar figuras",
+      "icono": "terminal",
+      "imagen": "media/func_ordenes.png"
+    },
+    {
+      "nombre": "Abatimiento y vista auxiliar",
+      "descripcion": "Abatimientos animados con afinidad, y cambios de plano simples y dobles",
+      "icono": "rotate-3d",
+      "imagen": "media/func_abatimiento.png"
+    },
+    {
+      "nombre": "Visibilidad",
+      "descripcion": "Partes ocultas a trazos y segmento común de dos triángulos",
+      "icono": "eye",
+      "imagen": "media/func_visibilidad.png"
+    },
+    {
+      "nombre": "Material docente y estudio",
+      "descripcion": "Imágenes PNG y SVG y vídeos para clase; el alumnado puede usarla para estudiar",
+      "icono": "download"
+    }
+  ]
+}

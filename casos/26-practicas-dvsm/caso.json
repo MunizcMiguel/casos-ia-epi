@@ -1,0 +1,69 @@
+{
+  "titulo": "Prácticas de laboratorio en 3D",
+  "subtitulo": "Banco 3D de alineación de ejes y fichas de prácticas en Moodle que calculan solas",
+  "autores": [
+    "Alejandro Fernández Suarez"
+  ],
+  "bloque": "Docencia",
+  "categoria": "Simulación",
+  "herramientas_ia": [
+    "Claude"
+  ],
+  "fecha": "2026-12",
+  "enlace": "",
+  "problema": [
+    "Las fichas de prácticas en papel se entregan y se corrigen a mano, una a una.",
+    "El banco de alineación de ejes solo se puede usar en el laboratorio y por turnos."
+  ],
+  "contexto": [
+    "Diseño y Verificación de Sistemas Mecánicos, Área de Ingeniería Mecánica.",
+    "Prácticas de alineación de ejes, equilibrado de un rotor y galgas extensométricas."
+  ],
+  "resultado": [
+    "Banco 3D de alineación en el navegador, con dos relojes comparadores y registro.",
+    "Fichas en el Campus Virtual (Base de datos y SCORM) que calculan y dibujan solas.",
+    "Precorrección solo para el profesorado y exportación a Excel; un envío por alumno."
+  ],
+  "medio": {
+    "archivo": "media/demo.gif",
+    "portada": "media/portada.png",
+    "pie": "Banco 3D de alineación, diagrama polar, galgas (teoría y ensayo) y ficha SCORM, con datos de ejemplo"
+  },
+  "funcionalidades": [
+    {
+      "nombre": "Banco 3D de alineación",
+      "descripcion": "Ejes, acoplamiento y relojes comparadores; se desalinea el eje móvil y se gira",
+      "icono": "rotate-3d",
+      "imagen": "media/func_banco.png"
+    },
+    {
+      "nombre": "Ficha de alineación SCORM",
+      "descripcion": "Medidas con galgas y reloj; sumas y medias calculadas, y registro en el Campus",
+      "icono": "clipboard-list",
+      "imagen": "media/func_scorm.png"
+    },
+    {
+      "nombre": "Equilibrado por triple punto",
+      "descripcion": "Con los datos del alumno, la ficha dibuja el diagrama polar como vista previa",
+      "icono": "circle-dot",
+      "imagen": "media/func_polar.png"
+    },
+    {
+      "nombre": "Galgas: predicción teórica",
+      "descripcion": "Reacciones, cortantes, flectores y deformación en la galga al introducir el montaje",
+      "icono": "ruler",
+      "imagen": "media/func_teoria.png"
+    },
+    {
+      "nombre": "Teoría frente a ensayo",
+      "descripcion": "Compara deformación, tensión y momento, con la diferencia en verde o en ámbar",
+      "icono": "git-compare",
+      "imagen": "media/func_comparacion.png"
+    },
+    {
+      "nombre": "Precorrección y Excel",
+      "descripcion": "El profesorado ve la precorrección de cada envío y la descarga en Excel",
+      "icono": "file-spreadsheet"
+    }
+  ]
+}

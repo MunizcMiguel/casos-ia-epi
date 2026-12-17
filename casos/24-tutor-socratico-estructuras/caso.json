@@ -1,0 +1,28 @@
+{
+  "titulo": "Tutor Socrático: Modelización",
+  "subtitulo": "Agente dialéctico para idealizar estructuras antes del cálculo numérico",
+  "autores": ["Pelayo Fernández"],
+  "bloque": "Docencia",
+  "categoria": "Asistente IA",
+  "herramientas_ia": ["Gemini", "Codex"],
+  "fecha": "2026-11",
+  "enlace": "",
+  "problema": [
+    "Los alumnos aplican fórmulas sin saber idealizar físicamente un objeto real.",
+    "El uso libre de IA generativa lleva a copiar soluciones completas sin razonar."
+  ],
+  "contexto": [
+    "Cálculo de Estructuras (EP de Mieres, ~60 alumnos), antes del cálculo numérico.",
+    "Prohibición de cálculo y fórmulas: solo pistas físicas y diálogo paso a paso."
+  ],
+  "resultado": [
+    "100 variantes únicas (10 estructuras × 10 condiciones) asignadas por ID de alumno.",
+    "Diálogo en 5 bloques atómicos (<140 palabras/turno) y 2 preguntas orales finales.",
+    "Valoración orientativa (35% rúbrica) y lista para ficha técnica y croquis (65%)."
+  ],
+  "medio": {
+    "archivo": "media/demo.gif",
+    "portada": "media/portada.png",
+    "pie": "Diálogo anonimizado del caso 01 (farola de báculo curvo): asignación, clasificación 1D/2D/3D y rúbrica"
+  }
+}

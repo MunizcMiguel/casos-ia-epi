@@ -1,0 +1,63 @@
+{
+  "titulo": "RaspaLab",
+  "subtitulo": "Doblaje de vídeos al español desde el navegador",
+  "autores": [
+    "Eduardo Rodríguez"
+  ],
+  "bloque": "Otras",
+  "categoria": "Herramienta",
+  "herramientas_ia": [
+    "Codex"
+  ],
+  "fecha": "2026-12",
+  "enlace": "",
+  "problema": [
+    "Para conseguir un doblaje al español había que pagar por un servicio externo."
+  ],
+  "contexto": [
+    "Pensado para seguir vídeos y cursos en otros idiomas.",
+    "El audio se procesa en el propio equipo con modelos instalados en local."
+  ],
+  "resultado": [
+    "Admite 15 formatos de entrada y convierte vídeos y carpetas por lotes.",
+    "Exporta MP4 con español como pista principal y conserva el audio original.",
+    "También traduce por fragmentos el audio compartido desde una pestaña."
+  ],
+  "medio": {
+    "archivo": "media/demo.gif",
+    "pie": "Carga, doblaje y descarga de una clase de ejemplo con narración sintética",
+    "portada": "media/portada.png"
+  },
+  "funcionalidades": [
+    {
+      "nombre": "Carga por lotes",
+      "descripcion": "Acepta archivos y carpetas con sus subcarpetas",
+      "icono": "folder-open"
+    },
+    {
+      "nombre": "Transcripción y traducción",
+      "descripcion": "Usa Whisper para transcribir y un modelo local para traducir al español",
+      "icono": "languages"
+    },
+    {
+      "nombre": "Voz en español",
+      "descripcion": "Genera voz sintética con Piper y ajusta las frases a los tiempos del vídeo",
+      "icono": "audio-lines"
+    },
+    {
+      "nombre": "MP4 con varias pistas",
+      "descripcion": "Abre en español y permite elegir el audio original en el reproductor",
+      "icono": "film"
+    },
+    {
+      "nombre": "Subtítulos y voz por separado",
+      "descripcion": "Ofrece exportar subtítulos SRT y guardar la pista doblada en MP3",
+      "icono": "file-down"
+    },
+    {
+      "nombre": "Audio de una pestaña",
+      "descripcion": "Traduce y reproduce por fragmentos, con retraso respecto al vídeo",
+      "icono": "headphones"
+    }
+  ]
+}
