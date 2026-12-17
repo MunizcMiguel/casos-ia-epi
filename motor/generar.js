@@ -164,6 +164,17 @@ const dominio = (url) => {
 	const t = url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '');
 	return t.length <= MAX_ENLACE ? t : t.split('/')[0] + '/…';
 };
+// «enlace» es una URL o una lista de URL y de { "texto", "url" }. Con una sola URL se ve su dirección;
+// con varias, cada una con su texto (o el último tramo de la dirección).
+const enlaces = (c) => {
+	if (!c.enlace) return [];
+	const lista = Array.isArray(c.enlace) ? c.enlace : [c.enlace];
+	return lista.map((x) => {
+		if (typeof x === 'object' && x) return { url: x.url, texto: x.texto || dominio(x.url || '') };
+		const ultimo = String(x).replace(/\/$/, '').split('/').pop();
+		return { url: x, texto: lista.length === 1 ? dominio(x) : ultimo };
+	});
+};
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pct = (v, total) => `${((v / total) * 100).toFixed(3)}%`;
 const caja = (g, base = { x: 0, y: 0, w: G.W, h: G.H }) =>
@@ -241,7 +252,12 @@ function cargarCasos(solo) {
 		const bloques = BLOQUES.map((b) => `"${b.nombre}"`).join(', ');
 		if (!c.bloque) e(`falta "bloque": uno de ${bloques}`);
 		else if (!bloqueDe(c)) e(`"bloque" es "${c.bloque}" y debe ser uno de ${bloques}, escrito igual (con tildes y mayúscula inicial)`);
-		if (c.enlace && !/^https?:\/\/\S+$/.test(c.enlace)) e('"enlace" debe ser una URL completa (https://…) o quedar vacío');
+		if (c.enlace) {
+			const lista = Array.isArray(c.enlace) ? c.enlace : [c.enlace];
+			const malos = lista.filter((x) => !/^https?:\/\/\S+$/.test(typeof x === 'object' && x ? x.url || '' : x));
+			if (!lista.length || malos.length) e('"enlace" debe ser una URL completa (https://…), una lista de ellas o de { "texto", "url" }, o quedar vacío');
+			else largo(fecha(c.fecha) + ' · ' + enlaces(c).map((k) => k.texto).join(' · '), LIMITES.linea_meta, 'la línea de la fecha y los enlaces', e, ' Pon textos más cortos a los enlaces.');
+		}
 		if (!Array.isArray(c.autores) || !c.autores.length) e('"autores" debe ser una lista con al menos un nombre');
 		else largo(c.autores.join(', '), LIMITES.linea_meta, `"autores" (en total, separados por comas)`, e, ' Abrevia los nombres, p. ej. «A. García López».');
 		if (!Array.isArray(c.herramientas_ia) || !c.herramientas_ia.length) e('"herramientas_ia" debe ser una lista con al menos una herramienta');
@@ -330,7 +346,7 @@ async function revisarMedios(casos) {
 const mostrarAvisos = () => AVISOS.length && console.warn(`\nAvisos (no impiden generar, pero conviene corregirlos):\n  - ${AVISOS.join('\n  - ')}\n`);
 
 // Tres líneas como máximo: autores / herramientas de IA / fecha (+ enlace en la misma línea).
-const lineasMeta = (c) => [c.autores.join(', '), `IA: ${c.herramientas_ia.join(' · ')}`, fecha(c.fecha) + (c.enlace ? ' · ' : '')];
+const lineasMeta = (c) => [c.autores.join(', '), `IA: ${c.herramientas_ia.join(' · ')}`, fecha(c.fecha) + (enlaces(c).length ? ' · ' : '')];
 const textoChip = (c) => `${c.categoria} · Caso ${c._n}`;
 const nCasos = (n) => `${n} ${n === 1 ? 'caso' : 'casos'}`;
 const recuento = (casos) => nCasos(casos.length);
@@ -428,7 +444,10 @@ async function generarPPTX(casos, plan, miniaturas, salida) {
 		s.addText(c.titulo, { placeholder: 'title' });
 		s.addText(subtitulo, { placeholder: 'subtitulo' });
 		const meta = lineasMeta(c).map((t, i, a) => ({ text: t, options: { breakLine: i < a.length - 1 } }));
-		if (c.enlace) meta.push({ text: dominio(c.enlace), options: { hyperlink: { url: c.enlace } } });
+		enlaces(c).forEach((k, i) => {
+			if (i) meta.push({ text: ' · ' });
+			meta.push({ text: k.texto, options: { hyperlink: { url: k.url } } });
+		});
 		s.addText(meta, { placeholder: 'meta' });
 		s.addText(c.bloque.toUpperCase(), { ...G.bloque, fontSize: 10, bold: true, charSpacing: 2, color: C.accent1, margin: 0, valign: 'middle', isTextBox: true, objectName: 'bloque' });
 		const chip = textoChip(c).toUpperCase();
@@ -489,7 +508,7 @@ async function generarPPTX(casos, plan, miniaturas, salida) {
 			s.addText(c.medio.pie, { placeholder: 'pie' });
 			const r = encajar(await dimensiones(c._medio), mm);
 			s.addImage({ path: c._medio, ...r, altText: c.medio.pie, objectName: 'imagen_resultado' });
-			s.addNotes([`${c.titulo}: ${c.subtitulo}`, `Autores: ${c.autores.join(', ')}`, `Herramientas de IA: ${c.herramientas_ia.join(', ')}`, c.enlace ? `Enlace: ${c.enlace}` : ''].filter(Boolean).join('\n'));
+			s.addNotes([`${c.titulo}: ${c.subtitulo}`, `Autores: ${c.autores.join(', ')}`, `Herramientas de IA: ${c.herramientas_ia.join(', ')}`, ...enlaces(c).map((k) => `Enlace (${k.texto}): ${k.url}`)].filter(Boolean).join('\n'));
 		} else if (d.tipo === 'func') {
 			const c = d.caso;
 			const s = pres.addSlide({ masterName: 'FUNCIONALIDADES', sectionTitle: seccion });
@@ -555,7 +574,7 @@ function generarHTML(casos, plan, miniaturas, salida) {
   <p class="a num" style="${caja(G.num)}">${num}</p>`;
 	const cabecera = (caso, subtitulo) => {
 		const meta = lineasMeta(caso).map(esc);
-		if (caso.enlace) meta[meta.length - 1] += `<a href="${esc(caso.enlace)}" target="_blank" rel="noopener">${esc(dominio(caso.enlace))}</a>`;
+		meta[meta.length - 1] += enlaces(caso).map((k) => `<a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.texto)}</a>`).join(' · ');
 		return `
   <p class="a bloque" style="${caja(G.bloque)}">${esc(caso.bloque)}</p>
   <h2 class="a titulo" style="${caja(G.titulo)}">${esc(caso.titulo)}</h2>

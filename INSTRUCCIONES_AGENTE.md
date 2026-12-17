@@ -133,7 +133,7 @@ Plantilla:
 | `categoria` | sí | 14 | Qué tipo de cosa es: `Herramienta`, `Plataforma`, `Web`, `Documentación`, `Automatización`, `Simulación`, `Base de datos` o `Asistente IA`. Si no encaja ninguna, otra igual de corta, pero que no repita el bloque. |
 | `herramientas_ia` | sí | 50 en total | Herramientas de IA con las que se construyó: `Claude Code`, `Codex`, `Antigravity`, `Cursor`, `ChatGPT`… Solo las principales. |
 | `fecha` | sí | `AAAA-MM` | Mes del desarrollo principal. |
-| `enlace` | no | URL | Dirección pública completa (`https://…`) o `""`. Nunca direcciones internas, IP ni `localhost`. Si es larga, en la diapositiva se ve solo el dominio (`github.com/…`), pero el enlace lleva a la dirección completa. |
+| `enlace` | no | URL | Dirección pública completa (`https://…`) o `""`. Nunca direcciones internas, IP ni `localhost`. Si es larga, en la diapositiva se ve solo el dominio (`github.com/…`), pero el enlace lleva a la dirección completa. Si hay varios, una lista con su texto: `[{ "texto": "Portal", "url": "https://…" }, { "texto": "Explorador", "url": "https://…" }]`. |
 | `problema` | sí | 1–2 frases de 85 | Qué había que resolver. |
 | `contexto` | sí | 1–2 frases de 85 | Dónde, para quién y con qué limitaciones. |
 | `resultado` | sí | 1–3 frases de 85 | Qué se consiguió. Las cifras van aquí. |

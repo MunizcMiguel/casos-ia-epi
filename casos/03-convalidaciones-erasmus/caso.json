@@ -6,7 +6,10 @@
   "categoria": "Web",
   "herramientas_ia": ["Antigravity", "Claude Code"],
   "fecha": "2026-11",
-  "enlace": "https://munizcmiguel.github.io/convalidaciones-erasmus/",
+  "enlace": [
+    { "texto": "Portal", "url": "https://munizcmiguel.github.io/convalidaciones-erasmus/" },
+    { "texto": "Explorador", "url": "https://munizcmiguel.github.io/convalidaciones-erasmus/explorador/" }
+  ],
   "problema": [
     "Cada Learning Agreement obliga a cotejar a mano guías docentes de otra universidad.",
     "El alumno debe cuadrar 30 ECTS por semestre con asignaturas de otro plan de estudios."
