@@ -1,0 +1,33 @@
+{
+  "titulo": "Ensayo modal en Zamudio",
+  "subtitulo": "Cómo preparar con IA el modelo y el ensayo de vibraciones de una pasarela",
+  "autores": ["Pelayo Fernández"],
+  "bloque": "Transferencia",
+  "categoria": "Simulación",
+  "herramientas_ia": ["ChatGPT", "Codex"],
+  "fecha": "2026-09",
+  "enlace": "",
+  "problema": [
+    "Preparar el modelo y el plan de ensayo llevaba días.",
+    "Cada canal debía corresponder a un punto y a una dirección de medida."
+  ],
+  "contexto": [
+    "El equipo disponía de dos sistemas de adquisición de 8 y 20 canales.",
+    "Antes de combinar las señales hay que comprobar la sincronización."
+  ],
+  "resultado": [
+    "Con ayuda de la IA, la preparación pasó de días a horas.",
+    "El modelo de Abaqus permitió calcular 15 modos de vibración.",
+    "El plan incluye 21 posiciones y una configuración conjunta de 27 canales."
+  ],
+  "medio": {
+    "archivo": "media/demo.gif",
+    "portada": "media/portada.png",
+    "pie": "Modelo de la pasarela y puntos de medida en ARTeMIS con datos de prueba"
+  },
+  "funcionalidades": [
+    { "nombre": "Modelo de elementos finitos", "descripcion": "Los scripts de Python generan en Abaqus la pasarela con y sin cubierta central", "icono": "box", "imagen": "media/func_modelo.jpg" },
+    { "nombre": "Plan de ensayo", "descripcion": "El plano sitúa las 21 posiciones de medida y señala en qué dirección medir", "icono": "map-pin", "imagen": "media/func_plan.jpg" },
+    { "nombre": "Configuración de ARTeMIS", "descripcion": "Los archivos de prueba permiten revisar los canales de cada equipo y del conjunto", "icono": "settings-2", "imagen": "media/func_artemis.jpg" }
+  ]
+}

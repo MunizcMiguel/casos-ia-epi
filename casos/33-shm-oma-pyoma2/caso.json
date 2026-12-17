@@ -1,0 +1,60 @@
+{
+  "titulo": "SHM OMA con pyOMA2",
+  "subtitulo": "Identificación modal automática y dashboards para vigilar una estructura",
+  "autores": ["Pelayo Fernández"],
+  "bloque": "Investigación",
+  "categoria": "Automatización",
+  "herramientas_ia": ["Codex"],
+  "fecha": "2026-10",
+  "enlace": "https://dymast-oma.github.io/shm-oma-dashboard/",
+  "problema": [
+    "El análisis modal continuo de los registros del edificio no se realizaba.",
+    "Los ficheros horarios exigían validar tres canales y procesar cada bloque."
+  ],
+  "contexto": [
+    "Sistema de investigación de DyMaSt, utilizado por tres personas.",
+    "Trabaja en local con datos de sensores y publica solo resultados saneados."
+  ],
+  "resultado": [
+    "Procesa cada hora tres canales de 180.000 muestras con FDD y SSI.",
+    "Actualiza un dashboard de 24 horas cada hora y el histórico cada noche.",
+    "Conserva resultados en SQLite y recupera tareas pendientes tras un reinicio."
+  ],
+  "medio": {
+    "archivo": "media/demo.png",
+    "pie": "Dashboard público con la evolución de las frecuencias modales obtenidas por FDD y SSI",
+    "portada": "media/demo.png"
+  },
+  "funcionalidades": [
+    {
+      "nombre": "Lectura UFA",
+      "descripcion": "Agrupa los canales N, E y Z y valida frecuencia, duración y número de muestras",
+      "icono": "file-check-2"
+    },
+    {
+      "nombre": "Análisis FDD y SSI",
+      "descripcion": "Calcula frecuencias naturales, formas modales y amortiguamiento con pyOMA2",
+      "icono": "activity"
+    },
+    {
+      "nombre": "Histórico incremental",
+      "descripcion": "Guarda resultados en SQLite y repite solo los bloques nuevos o modificados",
+      "icono": "database"
+    },
+    {
+      "nombre": "Dashboard de 24 horas",
+      "descripcion": "Recalcula cada hora los 24 bloques completos más recientes",
+      "icono": "clock"
+    },
+    {
+      "nombre": "Dashboard histórico",
+      "descripcion": "Actualiza cada noche la evolución horaria, diaria y mensual",
+      "icono": "bar-chart-3"
+    },
+    {
+      "nombre": "Publicación automática",
+      "descripcion": "Sanea la información interna y publica los visores en GitHub Pages",
+      "icono": "cloud-upload"
+    }
+  ]
+}

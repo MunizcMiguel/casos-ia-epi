@@ -1,0 +1,66 @@
+{
+  "titulo": "FisioGestión",
+  "subtitulo": "Gestión clínica sin papel con agenda, máquinas, historia y firma desde el móvil",
+  "autores": ["Diego Díaz Salamanca", "Aitor Collado Rodríguez"],
+  "bloque": "Transferencia",
+  "categoria": "Plataforma",
+  "herramientas_ia": ["Claude"],
+  "fecha": "2026-12",
+  "enlace": "",
+  "problema": [
+    "Agendas separadas y máquinas en libreta provocaban choques y pérdida de tiempo.",
+    "Consentimientos en papel y pruebas por WhatsApp sin control ni trazabilidad RGPD."
+  ],
+  "contexto": [
+    "Clínica con varios fisios y máquinas compartidas bajo normativa RGPD y Ley 41/2002.",
+    "Historias médicas de categoría especial que no deben salir a la nube de terceros."
+  ],
+  "resultado": [
+    "App móvil y servidor local en la clínica con 0 € de licencia y datos en casa.",
+    "Agenda con % libre, dictado por voz, historia clínica y firma con huella SHA-256.",
+    "Validada con más de 190 comprobaciones automáticas y 0 fallos abiertos en pruebas."
+  ],
+  "medio": {
+    "archivo": "media/demo.gif",
+    "portada": "media/portada.png",
+    "pie": "Agenda, cita por voz, máquinas, historia y consentimiento con datos de demostración"
+  },
+  "funcionalidades": [
+    {
+      "nombre": "Agenda con % libre",
+      "descripcion": "Calendario mensual y diario con porcentaje libre por fisio y máquina",
+      "icono": "calendar-days",
+      "imagen": "media/func_agenda.png"
+    },
+    {
+      "nombre": "Cita por voz y huecos",
+      "descripcion": "Dictado en lenguaje natural que solo ofrece horas con fisio y máquina libres",
+      "icono": "mic",
+      "imagen": "media/func_voz.png"
+    },
+    {
+      "nombre": "Calendario de máquinas",
+      "descripcion": "Ocupación diaria de equipos; las reservas ajenas se ven sin nombre del paciente",
+      "icono": "activity",
+      "imagen": "media/func_maquinas.png"
+    },
+    {
+      "nombre": "Historia clínica y EVA",
+      "descripcion": "Notas inmutables, escala de dolor EVA, adjuntos y copia completa en PDF",
+      "icono": "file-text",
+      "imagen": "media/func_historia.png"
+    },
+    {
+      "nombre": "Firma y huella SHA-256",
+      "descripcion": "Consentimientos RGPD firmados en pantalla con DNI, colegiado y sello criptográfico",
+      "icono": "pen-tool",
+      "imagen": "media/func_firma.png"
+    },
+    {
+      "nombre": "Servidor local y QR",
+      "descripcion": "Base SQLite en la clínica, copia diaria, auditoría y móviles vinculados por QR",
+      "icono": "lock",
+      "imagen": "media/func_ajustes.png"
+    }
+  ]
+}

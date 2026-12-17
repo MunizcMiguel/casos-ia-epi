@@ -1,0 +1,36 @@
+{
+  "titulo": "ProFatigueX",
+  "subtitulo": "Definición probabilística del campo S-N: modelo Castillo-Canteli y MCMC bayesiano",
+  "autores": ["Diego Díaz Salamanca", "Miguel Muñiz Calvente"],
+  "bloque": "Investigación",
+  "categoria": "Herramienta",
+  "herramientas_ia": ["Antigravity"],
+  "fecha": "2026-11",
+  "enlace": "",
+  "problema": [
+    "El ajuste probabilístico S-N requería ejecutar varios scripts de MATLAB y OpenBUGS.",
+    "Sin interfaz unificada para curar probetas, ajustar run-outs ni planificar ensayos."
+  ],
+  "contexto": [
+    "Herramienta web autónoma para el grupo DyMaSt (UniOvi, UniCan y FEUP de Oporto).",
+    "Funciona en local y sin conexión desde un único HTML de 6,17 MB con librerías."
+  ],
+  "resultado": [
+    "Ajusta 5 parámetros Castillo-Canteli con mínimos cuadrados, MLE y efecto tamaño.",
+    "Incluye inferencia bayesiana MCMC, planificador de ensayos y exportación a MATLAB.",
+    "Integra 7 módulos en un HTML portátil con el dataset S460NL (17 probetas)."
+  ],
+  "medio": {
+    "archivo": "media/demo.gif",
+    "portada": "media/portada.png",
+    "pie": "Ajuste S-N y Weibull V, curado S460NL, planificador, bandas MCMC y exportación a MATLAB"
+  },
+  "funcionalidades": [
+    { "nombre": "Curado de probetas y run-outs", "descripcion": "Importa Excel o CSV, filtra ensayos incluidos y distingue roturas de run-outs", "icono": "table", "imagen": "media/func_datos.png" },
+    { "nombre": "Ajuste Castillo-Canteli", "descripcion": "Estima 5 parámetros por mínimos cuadrados y MLE con efecto tamaño L0", "icono": "line-chart", "imagen": "media/func_modelo.png" },
+    { "nombre": "Planificador de campaña", "descripcion": "Predice vida o tensión admisible y calcula la duración de ensayo en horas", "icono": "calendar", "imagen": "media/func_campana.png" },
+    { "nombre": "Inferencia bayesiana MCMC", "descripcion": "Calcula bandas de credibilidad del 95 %, densidades KDE y trazas OpenBUGS", "icono": "activity", "imagen": "media/func_bayes.png" },
+    { "nombre": "Exportación nativa a MATLAB", "descripcion": "Genera scripts .m que crean figuras .fig editables, además de .py, .csv y .mat", "icono": "download", "imagen": "media/func_export.png" },
+    { "nombre": "HTML portátil sin conexión", "descripcion": "Un único archivo de 6,17 MB con Plotly, SheetJS y logos embebidos en Base64", "icono": "file-code" }
+  ]
+}
