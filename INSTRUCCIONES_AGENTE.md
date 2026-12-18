@@ -129,7 +129,7 @@ Plantilla:
 | `titulo` | sí | 32 caracteres | Nombre del proyecto o de la herramienta. |
 | `subtitulo` | sí | 85 | Qué es, en una frase, sin punto final. |
 | `autores` | sí | 50 en total | Nombres completos, tal como los quiera el profesor. Si no caben, abrevia («A. García López»). |
-| `bloque` | sí | uno de la lista | Para qué sirve el proyecto, escrito exactamente así: `Docencia`, `Investigación`, `Transferencia`, `Solicitudes y convocatorias`, `Gestión` u `Otras`. Ver la tabla de abajo. |
+| `bloque` | sí | uno de la lista | Para qué sirve el proyecto, escrito exactamente así: `Docencia`, `Investigación`, `Transferencia`, `Solicitudes y convocatorias`, `Gestión` o `Webs`. Ver la tabla de abajo. |
 | `categoria` | sí | 14 | Qué tipo de cosa es: `Herramienta`, `Plataforma`, `Web`, `Documentación`, `Automatización`, `Simulación`, `Base de datos` o `Asistente IA`. Si no encaja ninguna, otra igual de corta, pero que no repita el bloque. |
 | `herramientas_ia` | sí | 50 en total | Herramientas de IA con las que se construyó: `Claude Code`, `Codex`, `Antigravity`, `Cursor`, `ChatGPT`… Solo las principales. |
 | `fecha` | sí | `AAAA-MM` | Mes del desarrollo principal. |
@@ -147,12 +147,12 @@ El **bloque** se elige por la finalidad del proyecto, no por la tecnología (una
 
 | Bloque | Qué va en él | Ejemplos del catálogo |
 |---|---|---|
-| `Docencia` | Asignaturas, materiales, evaluación, estudiantes | DOCENT-IA, Convalidaciones Erasmus Web |
-| `Investigación` | Cálculo, datos y difusión de un grupo de investigación | FatigueMaster, Simus CalculiX, Web DyMaSt |
+| `Docencia` | Asignaturas, materiales, evaluación, estudiantes | DOCENT-IA, Paso |
+| `Investigación` | Cálculo y datos de un grupo de investigación | FatigueMaster, Simus CalculiX |
 | `Transferencia` | Trabajos para una empresa o una institución externa, cátedras | cintIA, ClaudeSolid, EnergIA Xixón |
-| `Solicitudes y convocatorias` | La IA redacta o rellena documentos para una convocatoria: proyectos, evaluaciones, currículum | Solicitudes KA220, Solicitud DOCENTIA, CVN automático |
-| `Gestión` | Trámites, horarios, economía, gestión de la universidad | Gestión económica Uniovi y FUO |
-| `Otras` | Lo que no encaja en ningún otro | GanaderIA |
+| `Solicitudes y convocatorias` | La IA redacta o rellena documentos para una convocatoria: proyectos, evaluaciones, currículum | Plataformas de solicitudes, Solicitud DOCENTIA, CVN automático |
+| `Gestión` | Trámites, horarios, economía, gestión de la universidad | Gestión económica Uniovi y FUO, Convalidaciones Erasmus Web |
+| `Webs` | Webs de grupos, asociaciones y cátedras | Web AECAME, Web DyMaSt, Web Cátedra Ikerlan |
 
 Si dudas entre dos, pregúntale al profesor.
 

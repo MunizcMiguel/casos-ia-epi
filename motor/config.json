@@ -11,6 +11,6 @@
     { "nombre": "Transferencia", "icono": "factory" },
     { "nombre": "Solicitudes y convocatorias", "icono": "file-pen-line" },
     { "nombre": "Gestión", "icono": "briefcase" },
-    { "nombre": "Otras", "icono": "shapes" }
+    { "nombre": "Webs", "icono": "globe" }
   ]
 }

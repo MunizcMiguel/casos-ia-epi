@@ -1,0 +1,28 @@
+{
+  "titulo": "Plataformas de solicitudes",
+  "subtitulo": "Editores compartidos para redactar entre socios una KA220 y una red doctoral MSCA",
+  "autores": ["Miguel Muñiz Calvente"],
+  "bloque": "Solicitudes y convocatorias",
+  "categoria": "Plataforma",
+  "herramientas_ia": ["Claude Code"],
+  "fecha": "2026-12",
+  "enlace": "",
+  "problema": [
+    "Redactar entre 7 y 13 socios europeos solicitudes con cientos de campos y plazo fijo.",
+    "Aportaciones repartidas en Word y Teams, difíciles de unir, revisar y medir."
+  ],
+  "contexto": [
+    "Erasmus+ KA220 2027 (tres solicitudes) y red doctoral MSCA de Horizon Europe 2026.",
+    "Socios con equipos distintos y sin servidor propio: nada que instalar."
+  ],
+  "resultado": [
+    "Editor de un solo HTML: estado por campo, comentarios, tareas y exportación a Word.",
+    "KA220: datos de 4.346 solicitudes y evaluador IA con la guía de la CE (79–82/100).",
+    "MSCA: 13 socios y 15 temas de doctorado sincronizados mediante GitHub privado."
+  ],
+  "medio": {
+    "archivo": "media/editores.gif",
+    "portada": "media/campo_guia_evaluadores.png",
+    "pie": "Editor de la KA220 con la guía de evaluadores y editor de la red MSCA con sus 15 temas de doctorado"
+  }
+}

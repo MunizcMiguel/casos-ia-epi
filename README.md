@@ -7,7 +7,7 @@ Catálogo de proyectos reales que el profesorado de la Escuela Politécnica de I
 
 Las dos versiones se generan a la vez desde una misma fuente, una ficha `caso.json` por proyecto, así que siempre tienen el mismo contenido.
 
-Los casos se agrupan en seis bloques, según para qué sirven: **Docencia**, **Investigación**, **Transferencia**, **Solicitudes y convocatorias**, **Gestión** y **Otras**. El índice los muestra agrupados y cada caso lleva su bloque encima del título. Un bloque sin casos no aparece.
+Los casos se agrupan en seis bloques, según para qué sirven: **Docencia**, **Investigación**, **Transferencia**, **Solicitudes y convocatorias**, **Gestión** y **Webs**. El índice los muestra agrupados y cada caso lleva su bloque encima del título. Un bloque sin casos no aparece.
 
 La web se ve como una presentación, una diapositiva cada vez y tan grande como quepa en la pantalla: se pasa con las flechas de los lados de la diapositiva (se ocultan solas y vuelven al mover el ratón o tocar la pantalla), con las flechas del teclado o deslizando el dedo en el móvil. En un móvil en vertical la presentación sale girada, para verla en horizontal. `I` lleva al índice y `F` pone la pantalla completa (en Android, además, la deja fija en horizontal). Cada diapositiva tiene su propia dirección (por ejemplo, `…/casos-ia-epi/#caso-05`) para enlazarla directamente. Al imprimir, salen todas, una por página.
 
